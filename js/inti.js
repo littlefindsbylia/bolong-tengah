@@ -87,6 +87,7 @@ export function bukaJualan(s, r, goreng = 'bagus') {
   const G = GORENG[goreng], m = modal(s, r); s.uang -= m; s.rencana = JSON.parse(JSON.stringify(r)); const j = { r, goreng, modal: m, omzet: 0, laku: 0, t: 0, baris: [], ev: [], tester: 0, testerPakai: 0, susulan: 0, turun: false, alasan: { habis: 0, mahal: 0, selera: 0, dingin: 0 }, per: {}, gagal: 0, basiLaku: 0, kopi: 0, habisJam: null, dibuat: totalN(r) };
   let gg = Math.round(totalN(r) * G.gagal); r.baris.forEach(b => { const x = Math.min(b.n, Math.round(gg * b.n / Math.max(1, totalN(r)))); j.gagal += x; j.baris.push({ id: b.id || r.tempat || 'toko', k: b.k, awal: b.n - x, sisa: b.n - x, lama: 0, laku: 0, tolak: 0, hrg: hargaJual(s, b.k, r.naik) }); });
   if (s.lama && s.lama.n > 0) { const x = j.baris.find(b => b.k === s.lama.k) || j.baris[0]; x.sisa += s.lama.n; x.lama = s.lama.n; x.awal += s.lama.n; x.jujur = s.lama.jujur; s.lama = null; }
+  if (s.pesanan) { const q = s.pesanan, b = j.baris.reduce((a, x) => x.sisa > a.sisa ? x : a), n = Math.min(q.n, b.sisa); b.sisa -= n; b.laku += n; j.laku += n; const u = n * wajar(s, b.k); j.omzet += u; j.pesanan = { n, minta: q.n, u }; s.nb = jepit(s.nb + (n >= q.n ? 1.5 : -3)); s.pesanan = null; }
   // siapkan pengunjung
   const ada = s.b === 1 ? [r.tempat] : s.b === 2 ? ['toko'] : j.baris.map(b => b.id);
   for (const id of ada) { const T = TEMPAT[id], n = s.h.t[id].n; for (let i = 0; i < n; i++) { const p = pilih(s, T.jam), t = jepit(p + (acak(s) + acak(s) - 1) * .3, .01, .985); let q = acak(s), sg = 'umum'; const c = campuranSeg(s, id); for (const k in c) { q -= c[k]; if (q <= 0) { sg = k; break; } } j.ev.push({ t, id, sg, q: acak(s), h: acak(s), n: acak(s) }); } }
@@ -123,6 +124,8 @@ export function tutup(s, j) {
   s.nb = jepit(s.nb + d); s.rs = jepit(s.rs + G.rs + MUTU[j.r.mutu].rs - (j.basiLaku ? 1.6 : 0) + (52 - s.rs) * .036 + (s.b === 4 && s.alat.dapur ? .5 : 0));
   if (j.goreng === 'gosong') s.gosong++; if (j.r.mutu === 0) s.hematN++; s.basi += j.basiLaku;
   if (s.b === 2) { s.sm = jepit(s.sm + (j.r.peran === 'dapur' ? 1.5 : j.r.peran === 'depan' ? -1 : -2.5) - (j.dibuat > 58 ? 3 : 0) + (s.flag.bonusGaji ? 1.2 : 0)); }
+  if (s.b === 2 && j.r.peran === 'cari') { s.pesanan = { n: 9 + Math.round(acak(s) * 5 + s.nb / 25) }; L.pesananBesok = s.pesanan.n; }
+  if (s.b === 3) { s.cabCek ||= [-9, -9, -9]; if (j.r.kunjung !== null && j.r.kunjung !== undefined) s.cabCek[j.r.kunjung] = s.hari; }
   if (s.b === 3) s.cab = s.cab.map((x, i) => jepit(x + (j.r.kunjung === i ? 9 : -(antara(s, 1.2, 3.8) + (s.cabNakal === i ? 1.6 : 0)) * (s.alat.baku ? .5 : 1)) + MUTU[j.r.mutu].rs * .5));
   if (s.b === 3) { if (s.edisi) { s.edisi.sisa--; if (s.edisi.sisa <= 0) s.edisi = null; } s.rs = jepit(s.rs + (s.cab.reduce((a, x) => a + x, 0) / 3 - s.rs) * .12); }
   if (s.b === 4) { let kp = 0; for (const x of j.baris) { (s.kenal[x.id] ||= {})[x.k] = tahuKota(s, x.id, x.k) + 1; if (kampung(x.k)) kp += x.laku; } s.jd = jepit(s.jd + (kp / Math.max(1, j.laku) - .42) * 9); }
@@ -154,4 +157,11 @@ export const bangkrut = s => s.uang < Math.max(0, modalMinimal(s));
 export const modalMinimal = s => 8 * Math.min(...s.buku.map(x => biaya(s, x.k, 0)));
 export function talangan(s) { const x = [60000, 260000, 3200000, 34000000, 150000000][s.b]; s.uang = Math.max(s.uang, 0) + x; s.hutang += x; s.flag['talang' + s.b] = 1; return x; }
 export function turunBabak(s) { s.jatuh++; const dari = s.b; if (s.b > 0) { s.b--; s.lulus = true; } s.turunan = 1; s.hb = Math.max(4, 1); s.ujian = null; s.uang = [90000, 300000, 3600000, 40000000][s.b]; s.hutang = 0; s.rencana = null; s.lama = null; s.catat = {}; s.nb = jepit(s.nb - 6, 30, 100); s.edisi = null; return dari; }
+// ---------- karyawan, edisi terbatas, pindah stok, utang ----------
+export function gorengKaryawan(s) { const x = acak(s), m = (s.sm - 50) / 100; if (s.alat.latih) return x < .22 + m * .3 ? 'sempurna' : x < .97 ? 'bagus' : 'pucat'; return x < .08 + m * .2 ? 'sempurna' : x < .74 + m * .5 ? 'bagus' : x < .92 ? 'pucat' : 'gosong'; }
+export const biayaEdisi = s => B(s).tetap * .8, bisaEdisi = s => s.b === 3 && !s.edisi && s.hari >= (s.flag.edisiNanti || 0);
+export function mulaiEdisi(s, k) { if (!bisaEdisi(s) || s.uang < biayaEdisi(s)) return false; s.uang -= biayaEdisi(s); s.edisi = { k, sisa: 4 }; s.flag.edisiNanti = s.hari + 9; return true; }
+export function pindahStok(j) { const l = j.baris, a = l.reduce((x, y) => y.sisa > x.sisa ? y : x), b = l.reduce((x, y) => y.sisa < x.sisa ? y : x); const n = Math.floor((a.sisa - b.sisa) / 2); if (j.pindah || n < 1 || a.k !== b.k && b.sisa > 0) return 0; if (a.k !== b.k) b.k = a.k, b.hrg = a.hrg; a.sisa -= n; a.awal -= n; b.sisa += n; b.awal += n; j.pindah = 1; return n; }
+export function bayarHutang(s) { if (!s.hutang || !s.lap || s.lap.untung <= 0) return 0; const x = Math.min(s.hutang, Math.round(s.lap.untung * .3 / 500) * 500, Math.max(0, s.uang)); s.hutang -= x; s.uang -= x; return x; }
+export const tahuCabang = (s, i) => !!s.alat.rahasia || s.hari - ((s.cabCek || [])[i] ?? -9) <= 2;
 export { RAHASIA };
