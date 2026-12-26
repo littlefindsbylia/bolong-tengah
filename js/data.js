@@ -35,15 +35,15 @@ export const SEG = {
 };
 // n: orang lewat pada hari biasa. kerja/libur: pengali. jam: puncak keramaian
 export const TEMPAT = {
-  nur: { b: 0, nama: 'Warung Bu Nur', dekat: 'sebelah SD', seg: { anak: .68, ibu2: .32 }, n: 16, libur: .35, jam: [.12, .55], warna: '#ff8a5c' },
+  nur: { b: 0, nama: 'Warung Bu Nur', dekat: 'sebelah SD', seg: { anak: .68, ibu2: .32 }, n: 16, libur: .35, jam: [.2, .6], warna: '#ff8a5c' },
   pos: { b: 0, nama: 'Warung Pos Ronda', dekat: 'ujung gang', seg: { sepuh: .55, umum: .45 }, n: 12, libur: 1.35, jam: [.2, .8], warna: '#38a38a' },
   kos: { b: 0, nama: 'Warung Depan Kos', dekat: 'depan kos mahasiswa', seg: { muda: .75, umum: .25 }, n: 14, libur: 1.1, tua: .6, muda_: 1.35, jam: [.45, .85], warna: '#5b7fe0' },
-  sekolah: { b: 1, nama: 'Depan Sekolah', dekat: 'gerbang SD dan SMP', seg: { anak: .7, ibu2: .3 }, n: 46, libur: .22, hujan: .75, jam: [.08, .55], sewa: 0 },
-  kantor: { b: 1, nama: 'Dekat Kantor', dekat: 'trotoar gedung', seg: { kantor: .85, umum: .15 }, n: 40, libur: .15, hujan: .8, jam: [.1, .55], sewa: 15000, tua: .85 },
-  taman: { b: 1, nama: 'Taman Kota', dekat: 'pintu jogging', seg: { umum: .35, muda: .35, sepuh: .3 }, n: 30, libur: 1.75, hujan: .35, jam: [.15, .4], sewa: 0 },
+  sekolah: { b: 1, nama: 'Depan Sekolah', dekat: 'gerbang SD dan SMP', seg: { anak: .7, ibu2: .3 }, n: 46, libur: .22, hujan: .75, jam: [.2, .6], sewa: 0 },
+  kantor: { b: 1, nama: 'Dekat Kantor', dekat: 'trotoar gedung', seg: { kantor: .85, umum: .15 }, n: 40, libur: .15, hujan: .8, jam: [.2, .62], sewa: 15000, tua: .85 },
+  taman: { b: 1, nama: 'Taman Kota', dekat: 'pintu jogging', seg: { umum: .35, muda: .35, sepuh: .3 }, n: 30, libur: 1.75, hujan: .35, jam: [.22, .5], sewa: 0 },
   toko: { b: 2, nama: 'Tokomu', dekat: 'Jalan Melati 7', seg: { umum: .35, kantor: .35, ibu2: .3 }, segLibur: { keluarga: .6, muda: .4 }, n: 46, libur: 1.25, hujan: .82, jam: [.15, .6, .85] },
-  pusat: { b: 3, nama: 'Cabang Pusat', dekat: 'kawasan kantor', seg: { kantor: .75, umum: .25 }, n: 26, libur: .55, hujan: .9, jam: [.12, .55], warna: '#5b7fe0' },
-  stasiun: { b: 3, nama: 'Cabang Stasiun', dekat: 'pintu masuk utara', seg: { umum: .6, keluarga: .4 }, n: 24, libur: 1.4, hujan: 1.12, jam: [.1, .5, .85], warna: '#ff8a5c' },
+  pusat: { b: 3, nama: 'Cabang Pusat', dekat: 'kawasan kantor', seg: { kantor: .75, umum: .25 }, n: 26, libur: .55, hujan: .9, jam: [.2, .6], warna: '#5b7fe0' },
+  stasiun: { b: 3, nama: 'Cabang Stasiun', dekat: 'pintu masuk utara', seg: { umum: .6, keluarga: .4 }, n: 24, libur: 1.4, hujan: 1.12, jam: [.18, .5, .85], warna: '#ff8a5c' },
   kampus: { b: 3, nama: 'Cabang Kampus', dekat: 'seberang perpustakaan', seg: { muda: .85, umum: .15 }, n: 25, libur: .6, tua: .7, hujan: .85, jam: [.4, .8], warna: '#38a38a' },
   singapura: { b: 4, nama: 'Singapura', dekat: 'kios di stasiun sibuk', seg: { pekerja: .8, keluarga: .2 }, n: 25, libur: .75, jam: [.1, .75], warna: '#e8604c', mata: 'dolar Singapura', goyang: .03, ket: 'Stabil, sewanya tinggi. Pembelinya makan sambil berjalan.', sewa: 1.25 },
   melbourne: { b: 4, nama: 'Melbourne', dekat: 'sudut dekat kampus', seg: { pelajar: .8, penikmat: .2 }, n: 27, libur: 1.1, jam: [.35, .7], warna: '#5b7fe0', mata: 'dolar Australia', goyang: .06, ket: 'Pelajar dari mana-mana. Penasaran, tapi menghitung uang.', sewa: 1 },

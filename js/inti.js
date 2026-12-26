@@ -90,7 +90,7 @@ export function bukaJualan(s, r, goreng = 'bagus') {
   if (s.pesanan) { const q = s.pesanan, b = j.baris.reduce((a, x) => x.sisa > a.sisa ? x : a), n = Math.min(q.n, b.sisa); b.sisa -= n; b.laku += n; j.laku += n; const u = n * wajar(s, b.k); j.omzet += u; j.pesanan = { n, minta: q.n, u }; s.nb = jepit(s.nb + (n >= q.n ? 1.5 : -3)); s.pesanan = null; }
   // siapkan pengunjung
   const ada = s.b === 1 ? [r.tempat] : s.b === 2 ? ['toko'] : j.baris.map(b => b.id);
-  for (const id of ada) { const T = TEMPAT[id], n = s.h.t[id].n; for (let i = 0; i < n; i++) { const p = pilih(s, T.jam), t = jepit(p + (acak(s) + acak(s) - 1) * .3, .01, .985); let q = acak(s), sg = 'umum'; const c = campuranSeg(s, id); for (const k in c) { q -= c[k]; if (q <= 0) { sg = k; break; } } j.ev.push({ t, id, sg, q: acak(s), h: acak(s), n: acak(s) }); } }
+  for (const id of ada) { const T = TEMPAT[id], n = s.h.t[id].n; for (let i = 0; i < n; i++) { const p = pilih(s, T.jam), t0 = p + (acak(s) + acak(s) - 1) * .3, t = jepit(t0 < .015 ? .03 - t0 : t0 > .98 ? 1.96 - t0 : t0, .015, .98); let q = acak(s), sg = 'umum'; const c = campuranSeg(s, id); for (const k in c) { q -= c[k]; if (q <= 0) { sg = k; break; } } j.ev.push({ t, id, sg, q: acak(s), h: acak(s), n: acak(s) }); } }
   j.ev.sort((a, b) => a.t - b.t); j.i = 0; j.semua = j.ev.length; s.jual = null; return j;
 }
 /* satu pengunjung. Hasil: { beli, baris, sebab, uang } */
@@ -150,7 +150,7 @@ export function terap(s, e, d = 1) { const o = {}; if (!e) return o; if (e.u) { 
 export function temukan(s, k) { const r = cariRahasia(k); if (!r || s.rahasia[k]) return false; s.rahasia[k] = s.hari; if (!s.buku.some(x => x.k === k)) s.buku.unshift({ k, nama: r.nama }); s.nb = jepit(s.nb + 1.5); return true; }
 export function simpanResep(s, k, nama) { const i = s.buku.findIndex(x => x.k === k); if (i >= 0) { s.buku[i].nama = nama || s.buku[i].nama; return 'ganti'; } if (s.buku.length >= 24) s.buku.pop(); s.buku.unshift({ k, nama: nama || namaBawaan(k) }); return 'baru'; }
 // ---------- naik, turun, ganti hari ----------
-export const cicilan = s => s.b === 2 ? 2200000 : 0;
+export const cicilan = s => s.b === 2 ? 1600000 : 0;
 export function besok(s) { s.hari++; s.hb++; s.fase = 'pagi'; s.h = null; s.lap = null; s.rencana && (s.rencana.kunjung = null); }
 export const siapNaik = s => s.lulus && s.b < 4 && s.uang >= B(s).target;
 export function naik(s) { s.uang -= B(s).target; s.b++; s.hb = 0; s.lulus = false; s.ujian = null; s.turunan = 0; s.rencana = null; s.lama = null; s.catat = {}; if (s.b === 1) s.uang = Math.max(s.uang, 190000); if (s.b === 2) { s.uang = Math.max(s.uang, 0) + 2600000; s.sm = 70; } if (s.b === 3) { s.uang = Math.max(s.uang, 0) + 22000000; s.cab = [66, 62, 64]; s.cabNakal = acak(s) * 3 | 0; } if (s.b === 4) { s.uang = Math.max(s.uang, 0) + 120000000; } }
