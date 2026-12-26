@@ -17,7 +17,7 @@ export const HARI = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Ming
 export const BABAK = [
   { id: 'titip', nama: 'Titip Warung', ket: 'Satu nampan, tiga warung, dan kesabaran Ibu.', hari: 10, unit: 'donat', kali: 1, laba: 2.35, langkah: 500, tetap: 4000, cap: 24, target: 250000, untuk: 'sewa lapak', ujian: 9, uang0: 100000, slot: 3 },
   { id: 'lapak', nama: 'Lapak Pagi', ket: 'Kamu mendatangi pembeli. Hujan dan Dimas juga.', hari: 12, unit: 'donat', kali: 1, laba: 2.6, langkah: 500, tetap: 25000, cap: 60, target: 950000, untuk: 'uang muka toko', ujian: 8, slot: 2 },
-  { id: 'toko', nama: 'Toko Sendiri', ket: 'Ada papan nama. Ada juga cicilan.', hari: 12, unit: 'boks', kali: 6, laba: 3.4, langkah: 3000, tetap: 380000, cap: 62, target: 6500000, untuk: 'membuka cabang', ujian: 9, slot: 3 },
+  { id: 'toko', nama: 'Toko Sendiri', ket: 'Ada papan nama. Ada juga cicilan.', hari: 12, unit: 'boks', kali: 6, laba: 3.4, langkah: 3000, tetap: 380000, cap: 62, target: 5500000, untuk: 'membuka cabang', ujian: 9, slot: 3 },
   { id: 'cabang', nama: 'Tiga Cabang', ket: 'Namamu ada di tempat yang tidak sedang kamu lihat.', hari: 12, unit: 'krat', kali: 60, laba: 3.4, langkah: 30000, tetap: 4200000, cap: 66, target: 190000000, untuk: 'berangkat ke luar negeri', ujian: 9, slot: 3 },
   { id: 'dunia', nama: 'Mendunia', ket: 'Bahasanya berbeda. Laparnya sama.', hari: 14, unit: 'krat', kali: 60, laba: 6.2, langkah: 50000, tetap: 15000000, cap: 72, target: 0, untuk: '', ujian: 12, slot: 3 },
 ];
