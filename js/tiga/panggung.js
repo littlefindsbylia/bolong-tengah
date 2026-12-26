@@ -46,7 +46,7 @@ export function hidup() { if (!P.ada || jalan || P.hilang) return; jalan = true;
 export function mati() { jalan = false; }
 let lambat = 0, hitung = 0;
 function putar(n) {
-  if (!jalan) return; requestAnimationFrame(putar); const batas = P.ringan ? 31 : 15; if (n - akhir < batas) return; const dt = min(.05, (n - akhir) / 1000), asli = n - akhir; akhir = n; if (P.beku) return; maju(dt);
+  if (!jalan) return; requestAnimationFrame(putar); const batas = P.ringan ? 31 : 15; if (n - akhir < batas) return; const dt = min(P.maksDt || .05, (n - akhir) / 1000), asli = n - akhir; akhir = n; if (P.beku) return; maju(dt);
   // pengawas kelancaran: kalau terus tersendat, turunkan mutu gambar sendiri
   if (!P.ringan && !P.tetap && !document.hidden) { hitung++; lambat += asli > 42 ? 1 : asli < 24 ? -1 : 0; if (lambat < 0) lambat = 0; if (lambat > 90 && hitung > 120) { lambat = 0; hitung = 0; if (!P.hemat) { P.hemat = true; ukuranLama = ''; ukur(); } else if (P.saatLambat) { P.saatLambat(); } } }
 }

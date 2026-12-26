@@ -66,7 +66,7 @@ export function jualan(s, j, w, ui) { // j: jualan dari inti, ui: { gelembung(po
   else { jl.pemain = new Aktor(pemeran(s.jk), set).taruh(...u.pemain); if (s.b === 2) { new Aktor(pemeran('yuni'), set).taruh(...u.yuni).raut({ m: s.sm < 35 ? 'flat' : 'smile' }); new Aktor(pemeran('fajar'), set).taruh(...u.fajar).raut({ m: s.sm < 35 ? 'frown' : 'smile', L: .7, R: .7 }); } if (u.rival) new Aktor(pemeran('dimas'), u.rival).taruh(0, 0, -.95).raut(raut('grin')); }
   Pg.hujan(w === 'hujan' || s.h.cuaca === 'hujan'); return jl;
 }
-export const tegak = () => { const t = P.tepi; return (P.W - t.l - t.r) < (P.H - t.a - t.b) * 1.05; };
+export const tegak = () => P.W >= 860 && P.W / P.H >= 1.1 ? (P.W - 460) < P.H * .95 : P.W < (P.H - 330) * 1.05; // ruang kosong di luar panel jualan
 addEventListener('resize', () => setTimeout(() => { if (jl && kini && kini.set === jl.set && jl.trio) { jl.u.susun(tegak()); Pg.bidik(jl.u.lihat.semua); } }, 60));
 export function segarkan() { if (jl) jl.isi(); }
 export function datang(e, h) { // satu pembeli tampil: jalan, melihat, memutuskan, pergi

@@ -2,7 +2,7 @@
 //  BOLONG TENGAH — TEMPAT
 //  Dapur, tiga warung, lapak, toko, tiga cabang, dan kios di kota lain. Semua dari kode.
 // ============================================================
-import { T, PI, sin, cos, G, at, B, P as Pl, C, S, M, TM, tex, papan, ubin, kayu, nyala, HURUF, acak, rapatkan, E, L, mesh, cincin, K, kanvas } from './bentuk.js';
+import { T, PI, sin, cos, G, at, B, P as Pl, C, S, M, TM, tex, papan, ubin, kayu, nyala, HURUF, acak, rapatkan, E, L, latG, mesh, cincin, K, kanvas } from './bentuk.js';
 import { Tumpukan, geoAdonan, bahanAdonan } from './donat.js'; import { P, uap } from './panggung.js';
 const gr = o => { o.userData.gerak = 1; return o; }, FN = 'Lilita, sans-serif';
 const muat = (x, t, w, z, f = FN) => { let u = z; do { x.font = `${u}px ${f}`; u -= 2; } while (x.measureText(t).width > w && u > 12); };
@@ -52,7 +52,7 @@ export function dapur(tk = 0) { // 0 rumah, 1 rumah dengan alat, 2 dapur toko, 3
   const u = s.userData; u.titik = [...Array(6)].map((_, i) => { const q = i / 6 * 2 * PI + .52; return [cos(q) * .82, 2.27, 1.05 + sin(q) * .82]; }); u.panas = 0; u.minyak = mk; u.api = api; u.nampan = [-2.95, 1.7, 1.15]; u.isi = new T.Group(); s.add(u.isi);
   u.maju = (dt, t) => { up.userData.kuat = .25 + u.panas * .9; up.userData.maju(dt); api.scale.setScalar(1 + sin(t * 23) * .02); lg2.forEach((q, i) => { q.f += dt * q.k * 1.6; if (q.f > 1) { q.f = 0; q.u = Math.random() * 7; } const c = u.titik[q.d], k = u.panas * sin(q.f * PI) * q.s * 1.5; m.makeScale(k + 1e-4, k + 1e-4, k + 1e-4); m.setPosition(c[0] + cos(q.u) * q.r * 1.12, 2.285 + q.f * .02, c[2] + sin(q.u) * q.r * 1.12); gl.setMatrixAt(i, m); }); gl.instanceMatrix.needsUpdate = true; };
   u.waktu = n => { lg.material.color.set({ subuh: '#ffb58a', pagi: '#a8e2ff', siang: '#bfeaff', sore: '#ffc07a', malam: '#1d2963', mendung: '#b9c8d4' }[n] || '#a8e2ff'); };
-  u.lihat = { goreng: { pusat: [0, 2.75, .7], lebar: 4.3, tinggi: 4.5, elev: .56 }, wajan: { pusat: [0, 2.3, 1.05], lebar: 3.5, tinggi: 3.0, elev: .8 }, pagi: { pusat: [0, 3.15, 0], lebar: 5.2, tinggi: 4.4, elev: .22 }, orang: { pusat: [.1, 3.2, -.6], lebar: 3.6, tinggi: 3.3, elev: .12 }, nampan: { pusat: [-2.6, 2.4, 1.0], lebar: 3.4, tinggi: 2.6, elev: .5 } }; u.pemain = [0, .4, -1.0]; u.tamu = [1.75, .3, -1.1]; return s;
+  u.lihat = { goreng: { pusat: [0, 2.75, .7], lebar: 4.3, tinggi: 4.5, elev: .56 }, wajan: { pusat: [0, 2.3, 1.05], lebar: 3.5, tinggi: 3.0, elev: .8 }, pagi: { pusat: [0, 3.15, 0], lebar: 5.2, tinggi: 4.4, elev: .22 }, orang: { pusat: [.82, 3.15, -.6], lebar: 3.9, tinggi: 3.3, elev: .12 }, nampan: { pusat: [-2.6, 2.4, 1.0], lebar: 3.4, tinggi: 2.6, elev: .5 } }; u.pemain = [0, .4, -1.0]; u.tamu = [1.75, .3, -1.1]; return s;
 }
 const kapsulKayu = () => { const g = G(C(.15, .15, 1.2, '#d9a865', 0, 0, 0, 14), C(.06, .06, 1.7, '#b97d42', 0, 0, 0, 10)); return g; };
 
@@ -121,4 +121,4 @@ export function toko(o = {}) {
   u.lihat = { semua: { pusat: [0, 2.6, .5], lebar: 6.8, tinggi: 6.6, elev: .27 }, dekat: { pusat: [.2, 3.1, -.6], lebar: 5, tinggi: 4.2, elev: .16 } }; return s;
 }
 // ---------- PANGGUNG DONAT: beranda dan racik ----------
-export function meja(warna = '#ffd17a') { const s = new T.Group(), l = new T.Mesh(new T.CircleGeometry(30, 48), new T.MeshStandardMaterial({ color: warna, roughness: .9 })); l.rotation.x = -PI / 2; l.position.y = -.36; l.receiveShadow = true; s.add(l); const p = L([[0, 0], [1.2, .01], [1.55, .1], [1.62, .16], [1.5, .15], [1.15, .06], [0, .05]], '#fffaf0', 1, 1, .005); p.position.y = -.4; s.add(p); s.userData = { lantai: l, piring: p, lihat: { semua: { pusat: [0, .05, 0], lebar: 2.7, tinggi: 2.4, elev: .72 } }, maju: () => { } }; return s; }
+export function meja(warna = '#ffd17a') { const s = new T.Group(), l = new T.Mesh(new T.CircleGeometry(30, 48), new T.MeshStandardMaterial({ color: warna, roughness: .9 })); l.rotation.x = -PI / 2; l.position.y = -.36; l.receiveShadow = true; s.add(l); const p = mesh(latG([[0, 0], [1.2, .01], [1.55, .1], [1.62, .16], [1.5, .15], [1.15, .06], [0, .05]], 1, 1, 90), '#fffaf0', .005); p.position.y = -.4; s.add(p); s.userData = { lantai: l, piring: p, lihat: { semua: { pusat: [0, .05, 0], lebar: 2.7, tinggi: 2.4, elev: .72 } }, maju: () => { } }; return s; }
