@@ -2,9 +2,9 @@
 //  BOLONG TENGAH — ANGKA & TAUTAN
 //  Semua penyetelan ada di sini. Cek keseimbangan dengan: node tools/sim.mjs
 // ============================================================
-export const VERSION = '1.0.2';
+export const VERSION = '1.0.3';
 export const CONFIG = {
-  gaId: '',                                               // isi dengan ID Google Analytics 4 (G-XXXXXXX)
+  gaId: 'G-QHSH2XJSGW',                                   // ID Google Analytics 4
   alamat: 'https://donat.littlefindsbylia.my.id/',
   laman: 'https://littlefindsbylia.my.id/?utm_source=bolong_tengah&utm_medium=game',
   youtube: 'https://www.youtube.com/@kostanggaltua',

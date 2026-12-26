@@ -10,7 +10,7 @@ Simulator jualan donat, dari dapur sampai mendunia. Game peramban tanpa pemasang
 
 | Berkas | Isi |
 | --- | --- |
-| `js/data.js` | Angka permainan, alamat platform, dan `gaId` (Google Analytics 4, masih kosong) |
+| `js/data.js` | Angka permainan, alamat platform, dan `gaId` (Google Analytics 4) |
 | `js/bahan.js` | Adonan, glasir, taburan, 20 resep rahasia |
 | `js/cerita.js` | 82 kejadian dan pilihannya |
 | `js/ujian.js` | Lima ujian dan empat akhir |

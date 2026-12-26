@@ -12,4 +12,6 @@ export function mulaiCatat() {
   const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id); document.head.appendChild(s);
 }
 export function catat(nama, p = {}) { if (!on || !window.gtag) return; try { window.gtag('event', nama, { ...p, app_version: VERSION }); } catch (e) { /* abaikan */ } }
+/* untuk Info teknis: berapa kiriman yang sudah berangkat ke Google Analytics sejak halaman dibuka */
+export const keteranganCatat = () => { if (!on) return 'Statistik: mati di alamat ini'; const n = performance.getEntriesByType('resource').filter(e => /\/g\/collect\?/.test(e.name)).length; return `Statistik: ${window.google_tag_manager ? 'aktif' : 'belum termuat, mungkin diblokir peramban'}, ${n} kiriman, ${window.dataLayer.filter(q => q[0] === 'event').length} kejadian`; };
 export const catatKeluar = (p) => catat('quit_point', { ...p, transport_type: 'beacon' });
