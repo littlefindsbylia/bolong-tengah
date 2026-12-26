@@ -38,7 +38,7 @@ export function bidik(o, langsung) {
   const n = { t: new T.Vector3(...o.pusat), j, e, y, f, ox: (P.tepi.r - P.tepi.l) / 2, oy: (P.tepi.b - P.tepi.a) / 2 }; if (langsung || !kini) { kini = n; } P.sasaran = n; kotor = true;
 }
 export function waktu(n, langsung) {
-  if (!P.ada) return; const w = WAKTU[n] || WAKTU.pagi; P.waktu = n; sun.color.set(w.sun); sun.intensity = w.si; sun.position.set(...w.p); hemi.color.set(w.sky); hemi.groundColor.set(w.gr); hemi.intensity = w.hi; sceneKini.environmentIntensity = w.env;
+  if (!P.ada) return; const w = WAKTU[n] || WAKTU.pagi; P.waktu = n; sun.color.set(w.sun); sun.intensity = w.si; sun.position.set(...w.p); hemi.color.set(w.sky); hemi.groundColor.set(w.gr); hemi.intensity = w.hi; sceneKini.environmentIntensity = w.env; sun.shadow.intensity = n === 'studio' ? .5 : n === 'malam' || n === 'mendung' ? .7 : .82;
   if (latar) latar.dispose(); latar = tex(8, 256, (x, W, H) => { const g = x.createLinearGradient(0, 0, 0, H); w.lg.forEach((c, i) => g.addColorStop([0, .55, 1][i], c)); x.fillStyle = g; x.fillRect(0, 0, W, H); }); sceneKini.background = latar; if (P.set && P.set.userData.waktu) P.set.userData.waktu(n); kotor = true;
 }
 export function pasang(set, w, lihat) { if (!P.ada) return; if (P.set && P.set !== set) { if (P.set.userData.lepas) P.set.userData.lepas(); sceneKini.remove(P.set); } P.set = set; sceneKini.add(set); waktu(w || 'pagi'); if (lihat) bidik(lihat, true); }
