@@ -9,7 +9,7 @@ export const pilih = (s, l) => l[acak(s) * l.length | 0], antara = (s, a, b) => 
 export const bulat = (x, k) => Math.round(x / k) * k;
 
 export function baru(o = {}) {
-  return { v: 1, jk: o.jk || 'raka', nama: o.nama || '', usaha: o.usaha || '', rng: (o.benih ?? (Math.random() * 2 ** 31)) | 0, b: 0, hb: 1, hari: 1, fase: 'pagi', uang: BABAK[0].uang0, nb: 50, rs: 55, sm: 70, jd: 40, bhn: 1, hutang: 0, cab: [60, 60, 60], alat: {}, buku: [{ k: kunci('klasik', 'mentega', 'gula'), nama: 'Donat Gula Halus' }, { k: kunci('klasik', 'mentega', 'meses'), nama: 'Donat Meses' }], rahasia: {}, flag: {}, nanti: [], pernah: {}, basi: 0, gosong: 0, hematN: 0, diskon: [], bagi: [], lama: null, catat: {}, kota: ['singapura', 'melbourne', 'amsterdam'], kenal: {}, kurs: {}, lakuTotal: 0, untungTotal: 0, terbaik: 0, jatuh: 0, jejak: [], sudahUjian: false, lulus: false, mode: o.mode || 'cerita' };
+  return { v: 1, jk: o.jk || 'raka', nama: o.nama || '', usaha: o.usaha || '', rng: (o.benih ?? (Math.random() * 2 ** 31)) | 0, b: 0, hb: 1, hari: 1, fase: 'pagi', uang: BABAK[0].uang0, nb: 50, rs: 55, sm: 70, jd: 40, bhn: 1, hutang: 0, cab: [60, 60, 60], alat: {}, buku: [{ k: kunci('klasik', 'mentega', 'gula'), nama: 'Donat Gula Halus' }, { k: kunci('klasik', 'mentega', 'meses'), nama: 'Donat Meses' }], rahasia: {}, flag: {}, nanti: [], pernah: {}, basi: 0, gosong: 0, hematN: 0, diskon: [], bagi: [], lama: null, catat: {}, kota: ['singapura', 'melbourne', 'amsterdam'], kenal: {}, kurs: {}, tahu: {}, lakuTotal: 0, untungTotal: 0, terbaik: 0, jatuh: 0, jejak: [], sudahUjian: false, lulus: false, mode: o.mode || 'cerita' };
 }
 export const B = s => BABAK[s.b];
 export const tanggal = s => (s.hari + 14) % 30 + 1, namaHari = s => HARI[(s.hari - 1) % 7], libur = s => (s.hari - 1) % 7 >= 5;
@@ -48,7 +48,7 @@ export function pagi(s) {
   // kurs
   if (s.b === 4) for (const k of s.kota) { const g = TEMPAT[k].goyang, l = s.kurs[k] || 1; s.kurs[k] = Math.round(jepit(l + antara(s, -g, g) + (1 - l) * .12, .7, 1.4) * 1000) / 1000; }
   // pesaing di babak 2
-  if (s.b === 1) { h.rival = s.ujian ? null : s.hb < 3 ? null : pilih(s, ['sekolah', 'kantor', 'taman', null]); if (s.flag.dimasDamai && acak(s) < .5) h.rival = null; }
+  if (s.b === 1) { h.rival = s.ujian ? 'semua' : s.hb < 3 ? null : pilih(s, ['sekolah', 'kantor', 'taman', null]); if (s.flag.dimasDamai && acak(s) < .5) h.rival = null; }
   const ada = tempatAda(s); let kb = KABAR.filter(k => k.b.includes(s.b) && (!k.kerja || !lb) && (k.id === '*' || ada.includes(k.id))); const isu = [];
   if (kb.length && !(s.b === 0 && s.hb < 3) && acak(s) < .72) { const k = { ...pilih(s, kb) }; if (k.id === '*') { k.id = pilih(s, ada); k.t = k.t.replace('{T}', TEMPAT[k.id].nama); } k.pasti = acak(s) < .6; k.benar = k.pasti || acak(s) < (s.flag.lastriDekat ? .92 : .66); isu.push(k); h.kabar.push({ t: (k.pasti ? '' : DUGA[s.b] + ', ') + (k.pasti ? k.t : k.t[0].toLowerCase() + k.t.slice(1)), arah: k.k > 1 ? 1 : -1, id: k.id, duga: !k.pasti }); }
   h.isu = isu.map(i => ({ id: i.id, k: i.k, benar: i.benar }));
@@ -57,8 +57,9 @@ export function pagi(s) {
     if (lb) { n *= t.libur ?? 1; if ((t.libur ?? 1) < .8) sb.push(['Hari libur', -1]); else if ((t.libur ?? 1) > 1.15) sb.push(['Hari libur', 1]); }
     if (tua && t.tua) { n *= t.tua; sb.push(['Tanggal tua', -1]); } if (gajian) { n *= t.muda_ || 1.12; sb.push(['Habis gajian', 1]); }
     if (h.cuaca === 'hujan') { let q = t.hujan ?? .8; if (s.alat.payung && s.b === 1) q = 1 - (1 - q) / 2; n *= q; sb.push(['Hujan', q < 1 ? -1 : 1]); }
-    if (s.b === 1 && h.rival === id) { n *= .7; sb.push(['Dimas jualan di sini', -1]); }
+    if (s.b === 1 && (h.rival === id || h.rival === 'semua')) { n *= .7; sb.push(['Dimas jualan di sini', -1]); }
     if (s.alat.spanduk) n *= 1.1; if (s.flag.viral && s.hari <= s.flag.viral) { n *= 1.25; sb.push(['Sedang ramai dibicarakan', 1]); }
+    if (s.flag.sepi && s.hari <= s.flag.sepi) { n *= .76; sb.push(['Ulasan bintang satu', -1]); }
     if (s.flag.diskonNanti && s.hari <= s.flag.diskonNanti) { n *= .88; sb.push(['Sebagian menunggu diskon malam', -1]); }
     if (s.b === 3) n *= .8 + s.cab[ada.indexOf(id)] / 100 * .34; if (s.b === 3 && s.edisi && s.edisi.sisa > 0) n *= 1.12;
     const kira = n * antara(s, .88, 1.12); // dugaan yang terlihat tidak persis di tengah
@@ -96,7 +97,7 @@ export function layani(s, j, e) {
   const ks = j.baris.map((b, i) => [b, i]).filter(([b]) => b.id === e.id), S = SEG[e.sg], rsF = .84 + s.rs / 100 * .32, G = GORENG[j.goreng].k, tst = j.tester > 0 && e.t < j.tester ? 1.35 : 1; let pilihan = null, top = -1, habis = 0;
   for (const [b, i] of ks) { let x = tarik(b.k, e.sg, s) * (.85 + ((e.h * 7919 + i * .37) % 1) * .3); if (s.b === 4) x *= kenalKota(s, b.id, b.k); if (s.b === 3) x *= .82 + s.cab[ks.length && j.baris.indexOf(b)] / 100 * .3; if (b.sisa <= 0) { habis = Math.max(habis, x); continue; } if (x > top) { top = x; pilihan = [b, i]; } }
   if (!pilihan) { j.alasan.habis++; ks.forEach(([b]) => b.tolak++); if (j.habisJam === null) j.habisJam = e.t; return { beli: 0, sebab: 'habis' }; }
-  const [b, i] = pilihan, w = wajar(s, b.k), hr = b.hrg * (j.turun ? .75 : 1), pH = Math.exp(-S.hrg * 1.9 * (hr / w - 1)) * (s.b === 1 && s.h.rival === e.id ? .92 : 1), basi = b.lama > 0 && b.sisa <= b.lama, awet = s.alat.etalase ? .97 : .87, suhu = b.panas && e.t < b.panas ? 1.12 : basi ? (b.jujur ? .95 : KEMARIN + .14) : e.t < .35 ? 1.06 : e.t < .65 ? 1 : awet;
+  const [b, i] = pilihan, w = wajar(s, b.k), hr = b.hrg * (j.turun ? .75 : 1) * (j.murah ? .75 : 1), pH = Math.exp(-S.hrg * 1.9 * (hr / w - 1)) * (s.b === 1 && (s.h.rival === e.id || s.h.rival === 'semua') ? .92 : 1), basi = b.lama > 0 && b.sisa <= b.lama, awet = s.alat.etalase ? .97 : .87, suhu = b.panas && e.t < b.panas ? 1.12 : basi ? (b.jujur ? .95 : KEMARIN + .14) : e.t < .35 ? 1.06 : e.t < .65 ? 1 : awet;
   const depan = s.b === 2 && j.r.peran === 'depan' ? 1.12 : 1, p = jepit(.6 * top * Math.min(1.45, pH) * rsF * G * suhu * tst * depan, .03, .96);
   if (e.q > p) { const sb = top < .62 ? 'selera' : pH < .82 ? 'mahal' : suhu < .92 ? 'dingin' : top < .85 ? 'selera' : null; if (sb) j.alasan[sb]++; b.tolak += sb ? 0 : 0; return { beli: 0, sebab: sb || 'lewat', baris: i }; }
   let n = 1 + (e.n < .42 ? 1 : 0) + (e.n < .13 ? 1 : 0) + (s.b === 1 ? (e.n < .3 ? 1 : 0) + (e.n < .07 ? 1 : 0) : 0) + (s.alat.kursi && s.b >= 2 && e.n > .8 ? 1 : 0); n = Math.min(n, b.sisa);
@@ -126,6 +127,7 @@ export function tutup(s, j) {
   if (s.b === 3) { if (s.edisi) { s.edisi.sisa--; if (s.edisi.sisa <= 0) s.edisi = null; } s.rs = jepit(s.rs + (s.cab.reduce((a, x) => a + x, 0) / 3 - s.rs) * .12); }
   if (s.b === 4) { let kp = 0; for (const x of j.baris) { (s.kenal[x.id] ||= {})[x.k] = tahuKota(s, x.id, x.k) + 1; if (kampung(x.k)) kp += x.laku; } s.jd = jepit(s.jd + (kp / Math.max(1, j.laku) - .42) * 9); }
   // catatan tempat
+  for (const x of j.baris) if (x.awal > 0) (s.tahu[x.id] ||= {})[x.k] = 1;
   for (const x of j.baris) { const c = (s.catat[x.id] ||= []); const q = c.find(y => y.h === s.hari); if (q) { q.a += x.awal; q.l += x.laku; } else c.unshift({ h: s.hari, d: namaHari(s).slice(0, 3), a: x.awal, l: x.laku, x: 0, c: s.h.cuaca }); c.length = Math.min(c.length, 4); } for (const id in s.h.t) { const c = s.catat[id]; if (c && c[0] && c[0].h === s.hari) c[0].x = c[0].a - c[0].l <= 0 ? 1 : 0; }
   s.nbLalu = L.nb0; L.dn = s.nb - L.nb0; L.dr = s.rs - L.rs0; s.lap = L; return L;
 }
