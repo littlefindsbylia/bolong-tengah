@@ -23,8 +23,9 @@ function bersih() { for (const a of [...aktor]) a.pergi(); }
 const RAUT = { smile: { m: 'smile' }, grin: { m: 'grin', happy: 1 }, smirk: { m: 'smirk', brow: .12, br: .5 }, frown: { m: 'frown', brow: -.25 }, flat: { m: 'flat', L: .75, R: .75 }, wob: { m: 'wob', brow: -.3, sweat: .4 }, O: { m: 'O', ps: .8, by: .6 }, marah: { m: 'teeth', brow: .4 }, senang: { m: 'grin', L: .05, R: .05, happy: 1 }, sedih: { m: 'frown', brow: -.35, tear: 1 } };
 export const raut = n => RAUT[n] || RAUT.smile;
 
-const buang = o => { if (!o) return; o.traverse(m => { if (m.isInstancedMesh) m.dispose(); if (m.geometry && !m.geometry.userData.simpan) m.geometry.dispose(); if (m.material && !m.material.userData.simpan && m.material.map) m.material.map.dispose(); }); };
-function ganti(set, w, lihat, jenis) { const lama = kini; bersih(); kini = { set, jenis }; Pg.pasang(set, w, lihat); if (lama && lama.set !== set && lama.jenis !== 'dapur') lama.set.traverse(m => { if (m.isInstancedMesh) m.dispose(); }); return kini; }
+/* lepaskan memori kartu grafis dari tempat yang ditinggalkan. Aman untuk benda yang nanti dipakai lagi: three.js mengirim ulang sendiri */
+const buang = o => { if (!o) return; o.traverse(m => { if (m.isInstancedMesh) m.dispose(); if (m.geometry) m.geometry.dispose(); const a = m.material; if (a) { if (a.map) a.map.dispose(); if (a.alphaMap) a.alphaMap.dispose(); if (!a.userData.simpan) a.dispose(); } }); };
+function ganti(set, w, lihat, jenis) { const lama = kini; bersih(); kini = { set, jenis }; P.ramai = jenis === 'jual'; Pg.pasang(set, w, lihat); if (lama && lama.set !== set) buang(lama.set); return kini; }
 const dpr = {};
 const tkDapur = s => s.b >= 3 ? 3 : s.b === 2 ? 2 : s.alat.kompor ? 1 : 0;
 
@@ -39,13 +40,13 @@ export const lihatDapur = v => { if (P.ada && kini && kini.jenis === 'dapur') Pg
 export function siapGoreng(s, k, o = {}) {
   if (!P.ada) return null; if (!kini || kini.jenis !== 'dapur' || o.baru) dapur(s, o.w || 'subuh', { v: 'goreng' }); const u = kini.set.userData; while (u.isi.children.length) u.isi.remove(u.isi.children[0]); Pg.bidik(u.lihat.goreng); const a = k.split('.')[0], m = D.bahanAdonan(a), un = m.userData.u; un.uA.value = 0; un.uB.value = 0; const g = D.geoAdonan(1, 40, 20), l = u.titik.map((p, i) => { const x = new T.Mesh(g, m); x.castShadow = true; x.scale.setScalar(.41); x.position.set(p[0], p[1], p[2]); x.rotation.y = i * 1.3; u.isi.add(x); return x; });
   const pm = kini.pemain; if (pm) { pm.o = { angguk: .28, tangan: { R: [[.42, .55, .62], 'kepal'], L: [[-.5, .3, .5], 'kepal'] } }; pm.raut({ m: 'smirk', py: .8 }); }
-  const goyang = (dt, t) => { if (goyang.mati) return; l.forEach((x, i) => { if (!x.userData.terbang) x.position.y = u.titik[i][1] + sin(t * 2.6 + i * 1.7) * .02; }); }; P.tiap.add(goyang);
+  P.ramai = true; const goyang = (dt, t) => { if (goyang.mati) return; l.forEach((x, i) => { if (!x.userData.terbang) x.position.y = u.titik[i][1] + sin(t * 2.6 + i * 1.7) * .02; }); }; P.tiap.add(goyang);
   return {
     masuk: async () => { u.panas = .3; await Promise.all(l.map((x, i) => { x.userData.terbang = 1; const y = u.titik[i][1]; x.position.y = 9; return gerakkan(.32, q => { x.position.y = y + (1 - q) * 2.4; }, z => z * z, i * .07).then(() => { x.userData.terbang = 0; percik(u.titik[i], { n: 5, warna: ['#ffe9ae', '#ffcf6a'], uk: .05, kuat: 1.6, lama: .5 }); }); })); u.panas = 1; },
     matang: (atas, bawah) => { un.uA.value = atas; un.uB.value = bawah; },
     balik: async () => { P.goyang = .03; const a0 = un.uA.value, b0 = un.uB.value; await Promise.all(l.map((x, i) => { x.userData.terbang = 1; const y = u.titik[i][1]; return gerakkan(.36, q => { x.position.y = y + sin(q * PI) * .85; x.rotation.x = q * PI; }, LK.rata, i * .03); })); l.forEach(x => { x.rotation.x = 0; x.userData.terbang = 0; }); un.uA.value = b0; un.uB.value = a0; l.forEach((x, i) => { if (i % 2) percik(u.titik[i], { n: 4, warna: ['#ffe9ae'], uk: .045, kuat: 1.4, lama: .45 }); }); },
     angkat: async (jadi) => { u.panas = .35; const np = W.susunNampan(6, 1.7, 1.3, .3); await Promise.all(l.map((x, i) => { x.userData.terbang = 1; const p0 = x.position.clone(), p1 = [u.nampan[0] + np[i].x, u.nampan[1] + np[i].y, u.nampan[2] + np[i].z]; return gerakkan(.55, q => { x.position.set(p0.x + (p1[0] - p0.x) * q, p0.y + (p1[1] - p0.y) * q + sin(q * PI) * 1.3, p0.z + (p1[2] - p0.z) * q); x.scale.setScalar(.41 + (.3 - .41) * q); }, LK.lembut, i * .06); })); Pg.bidik(u.lihat.nampan); await gerakkan(.35, () => { }); const t = new D.Tumpukan(k, 24, P.ringan), n = min(24, jadi || 6), ps = W.susunNampan(n, 1.7, 1.3, .3); t.g.position.set(...u.nampan); u.isi.add(t.g); l.forEach(x => u.isi.remove(x)); await gerakkan(.6, q => { t.atur(ps.map((p, i) => { const z = max(0, min(1, q * 1.8 - i / n * .8)); return { ...p, s: p.s * (.6 + .4 * LK.mental(z)), y: p.y + (1 - z) * .5 }; })); }, LK.rata); percik([u.nampan[0], u.nampan[1] + .5, u.nampan[2]], { warna: ['#ffd13b', '#ff8fa8', '#fff'], n: 14, uk: .06 }); },
-    selesai: () => { goyang.mati = 1; P.tiap.delete(goyang); u.panas = 0; if (pm) pm.o = {}; },
+    selesai: () => { P.ramai = false; goyang.mati = 1; P.tiap.delete(goyang); u.panas = 0; if (pm) pm.o = {}; },
   };
 }
 // ---------- meja donat besar ----------
@@ -80,7 +81,7 @@ const vv = new T.Vector3();
 function tampil(J, e, h, bi, a) { const u = J.u, b = J.j.baris[bi]; if (h.beli) { J.isi(); const p = J.trio ? u.kios[bi].localToWorld(vv.set(0, 1.9, .3)).clone() : u.atasBaris(bi).clone(); percik(p, { geo: Pg.GEO_KOIN, warna: ['#ffd13b', '#ffb52e'], n: min(6, 2 + h.beli), uk: .1, kuat: 2.2 }); J.ui.gelembung(p, 'uang', h); } else if (a) { a.r.top.getWorldPosition(vv); J.ui.gelembung(vv.clone(), h.sebab, h); } }
 export function cahayaHari(t, cuaca) { if (!P.ada || !kini) return; const w = cuaca === 'hujan' || cuaca === 'mendung' ? 'mendung' : t < .38 ? 'pagi' : t < .72 ? 'siang' : 'sore'; if (P.waktu !== w) Pg.waktu(w); }
 export function laju(k) { if (jl) { jl.kec = k; aktor.forEach(a => { if (a.lepas) a.laju = k; }); } }
-export function berhentiJual() { jl = null; Pg.hujan(false); }
+export function berhentiJual() { jl = null; P.ramai = false; Pg.hujan(false); }
 // ---------- orang bicara ----------
 export function bicara(id, m, o = {}) { if (!P.ada || !kini) return null; diam(); const u = kini.set.userData; let induk = kini.set, ps = u.tamu || [0, 0, 2], ry = -.35; if (u.kios) { induk = u.kios[1] || u.kios[0]; ps = [1.75, .1, 1.1]; ry = -.3; Pg.bidik(u.dekat(u.kios.indexOf(induk))); } else Pg.bidik(u.lihat[u.lihat.orang ? 'orang' : 'dekat']); const r = pemeran(id); aktor.filter(a => a.r === r).forEach(a => a.pergi()); const a = new Aktor(r, induk); a.taruh(ps[0], ps[1], ps[2], ry).raut(raut(m)); a.bicara = true; setTimeout(() => { a.bicara = false; }, 1500); if (id !== 'ibu' || o.masuk) { a.r.position.x += 2.4; a.jalan(ps[0], ps[2], .5, ry); } kini.bicara = a; return a; }
 export function rautBicara(m) { if (kini && kini.bicara) { kini.bicara.raut(raut(m)); kini.bicara.bicara = true; const a = kini.bicara; setTimeout(() => { a.bicara = false; }, 1300); } }

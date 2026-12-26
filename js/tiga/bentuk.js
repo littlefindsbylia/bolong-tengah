@@ -51,7 +51,7 @@ const gm = (() => { const d = new Uint8Array([120, 120, 175, 215, 240, 255, 255,
 const tm = {};
 export const K = (c, o = {}) => { const k = c + (o.map ? o.map.uuid : ''); if (!tm[k]) { tm[k] = new T.MeshToonMaterial({ color: c, gradientMap: gm, ...o }); if (!o.map) tm[k].userData.simpan = 1; } return tm[k]; };
 export const TINTA = '#2a1622';
-const OL = {}, ol = w => OL[w] || (OL[w] = (() => { const m = new T.MeshBasicMaterial({ color: TINTA, side: T.BackSide, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 3 }); m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvec3 oN=normalize(normalMatrix*normal);mvPosition.xyz+=oN*' + w.toFixed(4) + ';gl_Position=projectionMatrix*mvPosition;'); }; m.customProgramCacheKey = () => 'ol' + w; m.userData.simpan = 1; return m; })());
+const OL = {}, ol = w => OL[w] || (OL[w] = (() => { const m = new T.MeshBasicMaterial({ color: TINTA, side: T.BackSide, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 3 }); m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvec3 oN=normalize(normalMatrix*normal);mvPosition.xyz+=oN*' + w.toFixed(4) + ';gl_Position=projectionMatrix*mvPosition;'); }; m.customProgramCacheKey = () => 'ol' + w; m.userData.simpan = 1; m.userData.tebal = w; return m; })());
 export const mesh = (g, c, w = .022) => { const m = new T.Mesh(g, c.isMaterial ? c : K(c)); m.castShadow = m.receiveShadow = true; if (w) m.add(new T.Mesh(g, ol(w))); return m; };
 export const MUTU = { k: 1 }; const sg_ = n => Math.max(5, Math.round(n * MUTU.k));
 const pw = (v, n) => Math.sign(v) * Math.abs(v) ** n;
