@@ -2,7 +2,7 @@
 //  BOLONG TENGAH — ANGKA & TAUTAN
 //  Semua penyetelan ada di sini. Cek keseimbangan dengan: node tools/sim.mjs
 // ============================================================
-export const VERSION = '1.0.1';
+export const VERSION = '1.0.2';
 export const CONFIG = {
   gaId: '',                                               // isi dengan ID Google Analytics 4 (G-XXXXXXX)
   alamat: 'https://donat.littlefindsbylia.my.id/',

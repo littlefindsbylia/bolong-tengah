@@ -90,15 +90,16 @@ export function donatBesar(k, bj = 3, halusnya = 1) {
   if (GLASIR[g].isi) { const m = new T.Mesh(isiLubang(g, bj), new T.MeshPhysicalMaterial({ color: GLASIR[g].warna, roughness: .22, clearcoat: .8, clearcoatRoughness: .1 })); m.castShadow = m.receiveShadow = true; G.add(m); G.userData.isi = m; }
   if (t === 'gula') { const b = new T.Mesh(geoGlasir('stroberi', bj, 96, 18), bahanBedak()); b.scale.setScalar(1.012); G.add(b); G.userData.bedak = b; }
   if (t !== 'polos') { const J = JENIS[t], l = sebar(t, g, bj, J.n), im = new T.InstancedMesh(J.geo(), new T.MeshStandardMaterial({ color: '#fff', roughness: J.rough }), l.length); l.forEach((x, i) => { im.setMatrixAt(i, x.m); im.setColorAt(i, new T.Color(x.c)); }); im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; G.add(im); G.userData.tb = im; G.userData.l = l; }
+  const U = G.userData, bt = x => Math.round((x ?? 1) * 5) / 5; U.lapis = { pudar: true, waris: 'donat', tutup: true, bayang: true, skala: 1, maks: 12, kunci: () => bt(U.pS) + ',' + bt(U.pJ), pose: () => { const s = G.scale.x, sy = G.scale.y, r = G.rotation.clone(), a = U.pS, b = U.pJ; G.scale.setScalar(1); G.rotation.set(0, .6, 0); siram(G, bt(a)); jatuhkan(G, bt(b)); return () => { G.scale.set(s, sy, s); G.rotation.copy(r); siram(G, a ?? 1); jatuhkan(G, b ?? 1); }; }, gerak: () => { const t = performance.now() / 1000; return { dy: .035 + sin(t * 1.7) * .03, rot: sin(t * 1.1) * .012 }; } };
   return G;
 }
 /* taburan jatuh satu-satu: p 0..1 */
 export function jatuhkan(G, p, tinggi = 1.6) {
-  const { tb: im, l, bedak: b } = G.userData; if (b) { b.visible = p > .15; b.material.opacity = min(1, p * 1.3); } if (!im) return;
+  const { tb: im, l, bedak: b } = G.userData; G.userData.pJ = p; if (b) { b.visible = p > .15; b.material.opacity = min(1, p * 1.3); } if (!im) return;
   for (let i = 0; i < l.length; i++) { const s = (i * .7548777 % 1) * .72, q = max(0, min(1, (p - s) / .28)); _m.copy(l[i].m); const e = _m.elements; if (q <= 0) e[13] = -50; else { const y = q < .8 ? (1 - (q / .8) ** 2) * tinggi : sin((q - .8) / .2 * PI) * .05; e[13] += y; } im.setMatrixAt(i, _m); } im.instanceMatrix.needsUpdate = true;
 }
 /* glasir turun menutupi donat: p 0..1 */
-export function siram(G, p) { const { gl, isi } = G.userData, q = p * p * (3 - 2 * p); gl.visible = p > .01; gl.scale.set(.55 + .45 * q, .5 + .5 * q, .55 + .45 * q); gl.position.y = (1 - q) * .22; if (isi) { isi.visible = p > .3; const s = max(.01, min(1, (p - .3) / .7)); isi.scale.set(s, s, s); } }
+export function siram(G, p) { G.userData.pS = p; const { gl, isi } = G.userData, q = p * p * (3 - 2 * p); gl.visible = p > .01; gl.scale.set(.55 + .45 * q, .5 + .5 * q, .55 + .45 * q); gl.position.y = (1 - q) * .22; if (isi) { isi.visible = p > .3; const s = max(.01, min(1, (p - .3) / .7)); isi.scale.set(s, s, s); } }
 
 // ---------- donat kecil, banyak sekaligus ----------
 const kecil = {};
@@ -110,7 +111,7 @@ function bagianKecil(k, ringan) {
   return kecil[id] = o;
 }
 export class Tumpukan { // sekelompok donat sama, posisi bebas, bisa diambil satu per satu
-  constructor(k, maks, ringan) { const b = bagianKecil(k, ringan); this.k = k; this.g = new T.Group(); this.im = [[b.ad, b.adm], [b.gl, b.glm], [b.tb, b.tbm], [b.bd, b.bdm]].filter(x => x[0]).map(([g, m], i) => { const q = new T.InstancedMesh(g, m, maks); q.castShadow = !ringan && i < 2 && !m.transparent; q.receiveShadow = true; q.count = 0; q.frustumCulled = false; this.g.add(q); return q; }); this.l = []; this.maks = maks; this.kotor = true; }
+  constructor(k, maks, ringan) { const b = bagianKecil(k, ringan); this.k = k; this.g = new T.Group(); this.im = [[b.ad, b.adm], [b.gl, b.glm], [b.tb, b.tbm], [b.bd, b.bdm]].filter(x => x[0]).map(([g, m], i) => { const q = new T.InstancedMesh(g, m, maks); q.castShadow = !ringan && i < 2 && !m.transparent; q.receiveShadow = true; q.count = 0; q.frustumCulled = false; this.g.add(q); return q; }); this.l = []; this.maks = maks; this.kotor = true; this.g.userData.lapis = { tutup: true, maks: 6, kunci: () => { const l = this.l, n = l.length, a = l[0], z = l[n - 1]; return n + (n ? ':' + [a.x, a.y, z.x, z.y, z.z, z.s].map(q => q.toFixed(2)).join() : ''); } }; }
   atur(l) { this.l = l.slice(0, this.maks); this.kotor = true; this.segar(); } // l: {x,y,z,s,ry,rx,rz}
   segar() { const e = new T.Euler(); this.l.forEach((d, i) => { _q.setFromEuler(e.set(d.rx || 0, d.ry || 0, d.rz || 0)); _s.setScalar(d.s ?? .3); _m.compose(_v.set(d.x, d.y, d.z), _q, _s); this.im.forEach(q => q.setMatrixAt(i, _m)); }); this.im.forEach(q => { q.count = this.l.length; q.instanceMatrix.needsUpdate = true; }); }
   buang() { this.im.forEach(q => q.dispose()); this.g.removeFromParent(); }

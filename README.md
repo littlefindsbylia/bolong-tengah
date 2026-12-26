@@ -16,7 +16,7 @@ Simulator jualan donat, dari dapur sampai mendunia. Game peramban tanpa pemasang
 | `js/ujian.js` | Lima ujian dan empat akhir |
 | `js/inti.js` | Aturan jual beli, bisa dijalankan tanpa layar |
 | `js/hari.js`, `racik.js`, `ujian-layar.js`, `modus.js`, `main.js` | Layar permainan |
-| `js/tiga/` | Donat, orang, tempat, dan kamera 3D. `panggung.js` mengatur sambungan ke kartu grafis (satu saja), mutu gambar bertingkat, dan sambung ulang. `lukis.js` melukis adegan yang sama dengan prosesor kalau peramban menolak WebGL |
+| `js/tiga/` | Donat, orang, tempat, dan kamera 3D. `panggung.js` mengatur sambungan ke kartu grafis (satu saja), mutu gambar bertingkat, dan sambung ulang. Kalau peramban menolak WebGL, `lapis.js` menampilkan adegan yang sama: tempat dan tokoh dilukis sekali di utas lain (`juru.js`, `juru-kerja.js`, bahannya dikemas `lukis.js`), lalu digeser tiap bingkai, sambil 3D dicoba nyala lagi berkala |
 | `tools/buat_suara.py` | Membuat ulang musik dan bunyi (numpy, scipy, ffmpeg) |
 | `tools/sim.mjs` | Menguji keseimbangan: `node tools/sim.mjs 60` |
 | `tools/uji.mjs` | Menguji simpanan, resep, cerita, dan tantangan: `node tools/uji.mjs` |

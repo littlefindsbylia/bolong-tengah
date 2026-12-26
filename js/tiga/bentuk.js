@@ -21,8 +21,10 @@ export const B = (w, h, d, c, x = 0, y = 0, z = 0, r = .06) => jadi(new T.Rounde
 export const P = (w, h, d, c, x = 0, y = 0, z = 0) => jadi(new T.BoxGeometry(w, h, d), c, x, y, z, .8);
 export const C = (r1, r2, h, c, x = 0, y = 0, z = 0, s = 20) => jadi(new T.CylinderGeometry(r1, r2, h, s), c, x, y, z);
 export const S = (r, c, x = 0, y = 0, z = 0) => jadi(new T.SphereGeometry(r, 20, 14), c, x, y, z);
+/* PROSESOR.ya: gambar dibaca balik oleh juru lukis, jadi kanvasnya jangan ditaruh di kartu grafis */
+export const PROSESOR = { ya: false }, pena = c => c.getContext('2d', PROSESOR.ya ? { willReadFrequently: true } : undefined);
 export const kanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-export const tex = (w, h, f, rx, ry) => { const c = kanvas(w, h); f(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; if (rx) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); } return t; };
+export const tex = (w, h, f, rx, ry) => { const c = kanvas(w, h); f(pena(c), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; if (rx) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); } return t; };
 export const TM = (t, o = {}) => new T.MeshStandardMaterial({ map: t, roughness: .6, ...o });
 export const HURUF = '"Lilita One", sans-serif';
 export const ubin = (a, b, g, rx, ry) => TM(tex(256, 256, x => { for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { x.fillStyle = (i + j) % 2 ? a : b; x.fillRect(i * 128, j * 128, 128, 128); } x.strokeStyle = g; x.lineWidth = 5; for (const [i, j] of [[0, 0], [1, 1], [1, 0], [0, 1]]) x.strokeRect(i * 128, j * 128, 128, 128); }, rx, ry));
@@ -119,7 +121,7 @@ function gambarWajah(x, e, o) {
   if (e.sweat >= 0) { const Y = 95 + e.sweat * 250, X = 462; x.fillStyle = '#8fdcff'; x.strokeStyle = '#2f7fae'; x.lineWidth = 6; x.beginPath(); x.moveTo(X, Y - 42); x.quadraticCurveTo(X + 34, Y + 4, X, Y + 24); x.quadraticCurveTo(X - 34, Y + 4, X, Y - 42); x.fill(); x.stroke(); }
 }
 export function wajah(o, w, h, rx, ry, rz, n, tp) {
-  const c = kanvas(256, 256), x = c.getContext('2d'), t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
+  const c = kanvas(256, 256), x = pena(c), t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
   const m = new T.Mesh(wrapG(w, h, rx, ry, rz, n, .004, tp), new T.MeshToonMaterial({ map: t, gradientMap: gm, transparent: true, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); m.receiveShadow = true;
   m.userData.wajah = 1; let kunci = '';
   m.set = e => {
