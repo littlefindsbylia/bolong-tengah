@@ -9,8 +9,8 @@ const { sin, cos, tan, PI, max, min, abs } = Math;
 export const P = { ada: false, r: null, tingkat: 1, ringan: false, set: null, t: 0, tepi: { a: 0, b: 0, l: 0, r: 0 }, tiap: new Set(), laju: 1, W: 1, H: 1 };
 const WAKTU = {
   subuh: { sun: '#ffcf9a', si: 1.9, p: [5, 6, 7], sky: '#e8e0ff', gr: '#b98a72', hi: 1.75, lg: ['#26306e', '#8a6fb0', '#ffb58a'], env: .5 },
-  pagi: { sun: '#fff0d0', si: 2.6, p: [5, 9, 7], sky: '#ffffff', gr: '#dcb48c', hi: 2.1, lg: ['#58bdf4', '#b9e8ff', '#fff2d2'], env: .62 },
-  siang: { sun: '#fff6e2', si: 2.8, p: [2.5, 11, 6], sky: '#ffffff', gr: '#dab78e', hi: 2.15, lg: ['#3aa9ee', '#93d8ff', '#e6f7ff'], env: .66 },
+  pagi: { sun: '#fff0d0', si: 2.35, p: [5, 9, 7], sky: '#ffffff', gr: '#dcb48c', hi: 1.75, lg: ['#58bdf4', '#b9e8ff', '#fff2d2'], env: .62 },
+  siang: { sun: '#fff6e2', si: 2.5, p: [2.5, 11, 6], sky: '#ffffff', gr: '#dab78e', hi: 1.8, lg: ['#3aa9ee', '#93d8ff', '#e6f7ff'], env: .66 },
   sore: { sun: '#ffbf78', si: 2.6, p: [-7, 6, 6], sky: '#ffeadb', gr: '#c98a62', hi: 1.85, lg: ['#f0825a', '#ffb877', '#ffe3ac'], env: .55 },
   mendung: { sun: '#e9eef5', si: 1.5, p: [3, 10, 6], sky: '#eef3fa', gr: '#a99a90', hi: 2.1, lg: ['#7f93a8', '#a9bac9', '#d5dee5'], env: .5 },
   malam: { sun: '#ffd9a4', si: 1.9, p: [3, 8, 7], sky: '#b8bff5', gr: '#94694f', hi: 1.45, lg: ['#0f1540', '#27336f', '#4c4f91'], env: .42 },
