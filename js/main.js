@@ -1,7 +1,7 @@
 // ============================================================
 //  BOLONG TENGAH — PINTU MASUK: beranda, permainan baru, jeda, pengaturan
 // ============================================================
-import * as Ly from './tiga/layar.js'; import * as I from './inti.js'; import { S, muat, simpan, hapus, buatKode, bacaKode } from './simpan.js'; import { K, ke, simpanG, atas } from './keadaan.js'; import { A } from './audio.js'; import { CONFIG, VERSION, BABAK, AKHIR } from './data.js'; import { LOGO } from './ikon.js'; import { sahResep, kunci, cariRahasia } from './bahan.js';
+import * as Ly from './tiga/layar.js'; import * as I from './inti.js'; import * as U from './ujian.js'; import { S, muat, simpan, hapus, buatKode, bacaKode } from './simpan.js'; import { K, ke, simpanG, atas } from './keadaan.js'; import { A } from './audio.js'; import { CONFIG, VERSION, BABAK, AKHIR } from './data.js'; import { LOGO } from './ikon.js'; import { sahResep, kunci, cariRahasia } from './bahan.js';
 import { lanjutkan } from './hari.js'; import './racik.js'; import './ujian-layar.js'; import { bebasBuka, tanggalWita } from './modus.js'; import { bagikan, salin } from './kartu.js'; import { mulaiCatat, catat, catatKeluar } from './analytics.js';
 import { $, $$, aman, bunyi, pesan, panel, panelEl, tanpaPanel, klik, klikSemua, layar, layarEl, tutupLayar, kepala, buka, tutup, tanya, ikon, P2, lapis, ukurTepi, lebar, rpk, gelap } from './alat.js';
 muat(); A.vol = { musik: S.atur.musik, efek: S.atur.efek }; mulaiCatat();
@@ -54,6 +54,6 @@ function kiriman() {
   panel(`<p class="ket tgh"><b>Kiriman dari ${aman(d)}</b></p><h2 class="tgh">${aman(r ? r.nama : n)}</h2><p class="crt tgh">${r ? 'Ini resep rahasia. Kamu harus menemukan sendiri racikannya.' : 'Donatnya sudah jadi. Yang belum ada, orang yang menjualnya.'}</p><button class="tb" id="bL">${S.main ? 'Lanjutkan jualanku' : 'Aku juga mau jualan'}</button>`); klik('#bL', () => { bunyi('pilih'); beranda(); }); return true;
 }
 // ---------- mulai ----------
-if (UJI) { window.BT = { K, S, ke, Ly, I, simpan, simpanG, lanjutkan, beranda }; if (Q.has('cepat')) { S.atur.cepat = true; Ly.P.cepat = true; } Ly.P.tetap = true; if (Q.has('lambat')) Ly.P.maksDt = .4; }
+if (UJI) { window.BT = { U, K, S, ke, Ly, I, simpan, simpanG, lanjutkan, beranda }; if (Q.has('cepat')) { S.atur.cepat = true; Ly.P.cepat = true; } Ly.P.tetap = true; if (Q.has('lambat')) Ly.P.maksDt = .4; }
 (async () => { try { await Promise.race([Promise.all([document.fonts.load('30px Lilita', 'BOLONG'), document.fonts.load('700 16px Baloo', 'a')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) { /* lanjut */ } S.buka++; const t = tanggalWita(); if (S.hariTerakhir && S.hariTerakhir !== t) catat('kembali_lagi'); S.hariTerakhir = t; if (S.runtunHari && S.runtunHari !== t && S.runtunHari !== tanggalWita(new Date(Date.now() - 864e5))) S.runtun = 0; simpan(); document.body.classList.add('siap'); $('#tunggu') && $('#tunggu').remove(); if (!kiriman()) beranda(); window.jadi = true; if (S.mainRusak) pesan('Simpanan lama tidak terbaca. Kamu bisa memulihkannya dengan kode cadangan.', 5000); })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));

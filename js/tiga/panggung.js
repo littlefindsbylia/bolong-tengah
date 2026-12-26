@@ -13,7 +13,7 @@ const WAKTU = {
   siang: { sun: '#fff6e2', si: 2.5, p: [2.5, 11, 6], sky: '#ffffff', gr: '#dab78e', hi: 1.8, lg: ['#3aa9ee', '#93d8ff', '#e6f7ff'], env: .66 },
   sore: { sun: '#ffbf78', si: 2.6, p: [-7, 6, 6], sky: '#ffeadb', gr: '#c98a62', hi: 1.85, lg: ['#f0825a', '#ffb877', '#ffe3ac'], env: .55 },
   mendung: { sun: '#e9eef5', si: 1.5, p: [3, 10, 6], sky: '#eef3fa', gr: '#a99a90', hi: 2.1, lg: ['#7f93a8', '#a9bac9', '#d5dee5'], env: .5 },
-  malam: { sun: '#ffd9a4', si: 1.9, p: [3, 8, 7], sky: '#b8bff5', gr: '#94694f', hi: 1.45, lg: ['#0f1540', '#27336f', '#4c4f91'], env: .42 },
+  malam: { sun: '#ffcf94', si: 1.75, p: [3, 8, 7], sky: '#8f98ea', gr: '#8a5f52', hi: 1.2, lg: ['#0f1540', '#27336f', '#4c4f91'], env: .42 },
   studio: { sun: '#fff2dc', si: 2.6, p: [-4, 8, 4], sky: '#ffffff', gr: '#e0b48a', hi: .55, lg: ['#ffd98a', '#ffe7b5', '#fff3d8'], env: 1 },
 };
 let cam, sceneKini, sun, hemi, latar, env, kini = null, tuju = null, akhir = 0, jalan = false, kotor = true, ukuranLama = '';

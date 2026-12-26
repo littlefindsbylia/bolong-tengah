@@ -116,12 +116,13 @@ export const tahuKota = (s, id, k) => (s.kenal[id] || {})[k] || 0;
 export function kenalKota(s, id, k) { const x = kampung(k), h = tahuKota(s, id, k); return x ? jepit(.74 + h * (s.alat.cerita ? .085 : .055), .74, 1.32) : jepit(1.1 - h * .035, .78, 1.1); }
 
 // ---------- tutup hari ----------
+const redam = x => 1 - Math.max(0, x - 58) / 58; // makin tinggi, makin sulit naik
 export function tutup(s, j) {
   const b = B(s), G = GORENG[j.goreng], tt = biayaTetap(s, j.r), L = { omzet: j.omzet, modal: j.modal, tetap: tt, laku: j.laku, dibuat: j.dibuat, sisa: j.baris.reduce((a, x) => a + x.sisa, 0), alasan: j.alasan, gagal: j.gagal, baris: j.baris.map(x => ({ id: x.id, k: x.k, awal: x.awal, laku: x.laku, sisa: x.sisa })), goreng: j.goreng, habisJam: j.habisJam, nb0: s.nb, rs0: s.rs, basi: j.basiLaku, tempat: j.r.tempat };
   s.uang += j.omzet - tt; L.untung = j.omzet - j.modal - tt; s.lakuTotal += j.laku * b.kali; s.untungTotal += L.untung; s.terbaik = Math.max(s.terbaik, j.laku * b.kali);
   // nama baik
-  let d = Math.min(2.7, j.laku / Math.max(8, j.semua) * 2.7) * (G.k > 1 ? 1.15 : G.k < .9 ? .35 : .85); if (j.alasan.habis) d -= Math.min(3.4, j.alasan.habis / j.semua * 11) * (j.habisJam > .72 ? .35 : 1); if (j.habisJam !== null && j.habisJam > .72) { d += .9; L.pas = 1; } d -= j.alasan.mahal / j.semua * 5; d -= j.basiLaku ? Math.min(3, .5 + j.basiLaku * .22) : 0; d += (50 - s.nb) * .034; if (s.b === 2 && j.r.peran === 'depan') d += 1;
-  s.nb = jepit(s.nb + d); s.rs = jepit(s.rs + G.rs + MUTU[j.r.mutu].rs - (j.basiLaku ? 1.6 : 0) + (52 - s.rs) * .036 + (s.b === 4 && s.alat.dapur ? .5 : 0));
+  let d = Math.min(2.7, j.laku / Math.max(8, j.semua) * 2.7) * (G.k > 1 ? 1.15 : G.k < .9 ? .35 : .85); if (j.alasan.habis) d -= Math.min(3.4, j.alasan.habis / j.semua * 11) * (j.habisJam > .72 ? .35 : 1); if (j.habisJam !== null && j.habisJam > .72) { d += .9; L.pas = 1; } d -= j.alasan.mahal / j.semua * 5; d -= j.basiLaku ? Math.min(3, .5 + j.basiLaku * .22) : 0; if (s.b === 2 && j.r.peran === 'depan') d += 1; if (d > 0) d *= redam(s.nb); d += (50 - s.nb) * .036;
+  s.nb = jepit(s.nb + d); const dR = G.rs + MUTU[j.r.mutu].rs; s.rs = jepit(s.rs + (dR > 0 ? dR * redam(s.rs) : dR) - (j.basiLaku ? 1.6 : 0) + (52 - s.rs) * .036 + (s.b === 4 && s.alat.dapur ? .5 : 0));
   if (j.goreng === 'gosong') s.gosong++; if (j.r.mutu === 0) s.hematN++; s.basi += j.basiLaku;
   if (s.b === 2) { s.sm = jepit(s.sm + (j.r.peran === 'dapur' ? 1.5 : j.r.peran === 'depan' ? -1 : -2.5) - (j.dibuat > 58 ? 3 : 0) + (s.flag.bonusGaji ? 1.2 : 0)); }
   if (s.b === 2 && j.r.peran === 'cari') { s.pesanan = { n: 9 + Math.round(acak(s) * 5 + s.nb / 25) }; L.pesananBesok = s.pesanan.n; }
