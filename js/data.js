@@ -2,7 +2,7 @@
 //  BOLONG TENGAH — ANGKA & TAUTAN
 //  Semua penyetelan ada di sini. Cek keseimbangan dengan: node tools/sim.mjs
 // ============================================================
-export const VERSION = '1.0.3';
+export const VERSION = '1.1.0';
 export const CONFIG = {
   gaId: 'G-QHSH2XJSGW',                                   // ID Google Analytics 4
   alamat: 'https://donat.littlefindsbylia.my.id/',
@@ -12,6 +12,7 @@ export const CONFIG = {
   tiktok: 'https://www.tiktok.com/@littlefindsbyliaa',
   facebook: 'https://www.facebook.com/ceritapakrt',
   toko: 'https://lynk.id/kap29',
+  traktir: 'https://trakteer.id/littlefindsbylia',         // tombol Trakteer di layar tamat dan Ikuti kami. Kosong = tidak tampil
 };
 export const HARI = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 // kali: isi satu satuan jual. laba: pengali harga wajar. tetap: biaya harian. target: uang untuk naik babak
@@ -21,7 +22,12 @@ export const BABAK = [
   { id: 'toko', nama: 'Toko Sendiri', ket: 'Ada papan nama. Ada juga cicilan.', hari: 12, unit: 'boks', kali: 6, laba: 3.4, langkah: 3000, tetap: 380000, cap: 62, target: 5500000, untuk: 'membuka cabang', ujian: 9, slot: 3 },
   { id: 'cabang', nama: 'Tiga Cabang', ket: 'Namamu ada di tempat yang tidak sedang kamu lihat.', hari: 12, unit: 'krat', kali: 60, laba: 3.4, langkah: 30000, tetap: 4200000, cap: 66, target: 190000000, untuk: 'berangkat ke luar negeri', ujian: 9, slot: 3 },
   { id: 'dunia', nama: 'Mendunia', ket: 'Bahasanya berbeda. Laparnya sama.', hari: 14, unit: 'krat', kali: 60, laba: 6.2, langkah: 50000, tetap: 15000000, cap: 72, target: 0, untuk: '', ujian: 12, slot: 3 },
+  // musim kedua, terbuka sesudah tamat. Aturannya di js/musim.js
+  { id: 'tiru', nama: 'Rasa yang Ditiru', ket: 'Ada yang menjual donatmu. Orangnya bukan kamu.', hari: 12, unit: 'boks', kali: 6, laba: 3.4, langkah: 3000, tetap: 330000, cap: 60, target: 11000000, untuk: 'gedung sekolah donat', ujian: 10, slot: 3 },
+  { id: 'sekolah', nama: 'Sekolah Donat', ket: 'Empat murid, empat watak, satu kompor.', hari: 12, unit: 'nampan', kali: 12, laba: 3.4, langkah: 6000, tetap: 760000, cap: 66, target: 23500000, untuk: 'melunasi gedung sekolah', ujian: 10, slot: 3 },
+  { id: 'ibu', nama: 'Dapur Ibu', ket: 'Donat yang paling lama kamu makan ternyata tidak pernah ditulis resepnya.', hari: 12, unit: 'donat', kali: 1, laba: 2.35, langkah: 500, tetap: 4000, cap: 34, target: 0, untuk: '', ujian: 12, slot: 3 },
 ];
+export const BABAK_SATU = 5; // banyaknya babak musim pertama, juga yang tersedia di mode bebas
 export const SEG = {
   anak: { nama: 'Anak sekolah', w: { m: .3, u: .1, k: .05, a: .05, g: -.1 }, hrg: 1.25, cerah: .16, bau: .3 },
   ibu2: { nama: 'Ibu-ibu', w: { a: .22, g: .08, m: .04, k: .04, u: -.12 }, hrg: 1.5, bau: .2 },
@@ -51,6 +57,12 @@ export const TEMPAT = {
   amsterdam: { b: 4, nama: 'Amsterdam', dekat: 'tepi kanal', seg: { penikmat: .75, keluarga: .25 }, n: 22, libur: 1.5, jam: [.3, .65], warna: '#38a38a', mata: 'euro', goyang: .05, ket: 'Ramai di akhir pekan. Harga bukan urusan pertama.', sewa: 1.15 },
   osaka: { b: 4, nama: 'Osaka', dekat: 'lorong belanja beratap', seg: { keluarga: .5, pekerja: .5 }, n: 25, libur: 1.35, jam: [.2, .8], warna: '#e59a2c', mata: 'yen', goyang: .08, ket: 'Antre dengan rapi, dan ingat setiap perubahan rasa.', sewa: .95 },
   istanbul: { b: 4, nama: 'Istanbul', dekat: 'dermaga feri', seg: { umum: .5, penikmat: .5 }, n: 26, libur: 1.2, jam: [.15, .8], warna: '#b06fd8', mata: 'lira', goyang: .12, ket: 'Kursnya naik turun seperti ombak. Teh selalu ada.', sewa: .75 },
+  pasar: { b: 5, nama: 'Pasar Lama', dekat: 'pintu timur pasar', seg: { ibu2: .65, umum: .35 }, n: 21, libur: 1.1, hujan: .8, jam: [.12, .45], warna: '#e8604c' },
+  terminal: { b: 5, nama: 'Terminal', dekat: 'ruang tunggu', seg: { umum: .55, muda: .45 }, n: 21, libur: 1.2, hujan: 1.08, jam: [.15, .5, .85], warna: '#38a38a' },
+  alun: { b: 5, nama: 'Alun-alun', dekat: 'bawah beringin', seg: { anak: .4, keluarga: .6 }, n: 20, libur: 1.55, hujan: .55, jam: [.3, .8], warna: '#e59a2c' },
+  rsud: { b: 6, nama: 'Lapak Rumah Sakit', dekat: 'seberang ruang tunggu', seg: { ibu2: .5, sepuh: .5 }, n: 21, libur: .85, hujan: .9, jam: [.2, .55], warna: '#5b7fe0' },
+  pabrik: { b: 6, nama: 'Lapak Pabrik', dekat: 'gerbang ganti shift', seg: { umum: .6, kantor: .4 }, n: 24, libur: .6, hujan: .9, jam: [.12, .5, .9], warna: '#ff8a5c' },
+  pustaka: { b: 6, nama: 'Lapak Pustaka', dekat: 'tangga perpustakaan', seg: { muda: .7, anak: .3 }, n: 21, libur: 1.3, hujan: .75, jam: [.35, .75], warna: '#38a38a' },
 };
 export const MUTU = [{ id: 'hemat', nama: 'Hemat', hrg: .78, rs: -1.7 }, { id: 'biasa', nama: 'Biasa', hrg: 1, rs: .1 }, { id: 'pilihan', nama: 'Pilihan', hrg: 1.24, rs: 1.7 }];
 export const GORENG = { sempurna: { nama: 'Sempurna', k: 1.1, rs: 1.8, gagal: 0 }, bagus: { nama: 'Bagus', k: 1, rs: .5, gagal: .02 }, pucat: { nama: 'Masih pucat', k: .88, rs: -1.4, gagal: .05 }, gosong: { nama: 'Gosong', k: .76, rs: -2.6, gagal: .14 } };
@@ -73,11 +85,28 @@ export const ALAT = {
   riset: { b: 4, nama: 'Riset Selera', hrg: 40000000, ikon: 'mata', ket: 'Perkiraan orang lewat menyempit di semua kota.' },
   dapur: { b: 4, nama: 'Dapur Pusat', hrg: 65000000, ikon: 'api', ket: 'Kapasitas +18 dan rasa lebih terjaga.' },
   cerita: { b: 4, nama: 'Cerita di Kotak', hrg: 30000000, ikon: 'kertas', ket: 'Rasa kampung lebih cepat dikenal orang.' },
+  capasli: { b: 5, nama: 'Cap Asli di Boks', hrg: 900000, ikon: 'kertas', ket: 'Donat yang ditiru hanya kehilangan separuh peminat.' },
+  regu: { b: 5, nama: 'Regu Pengintai Arul', hrg: 1100000, ikon: 'mata', ket: 'Kabar tentang Kolosal selalu benar. Upahnya donat.' },
+  langganan: { b: 5, nama: 'Kartu Langganan', hrg: 1300000, ikon: 'buku', ket: 'Pelanggan setia berkurang separuh lebih lambat.' },
+  kembar: { b: 5, nama: 'Wajan Kembar', hrg: 1500000, ikon: 'wajan', ket: 'Kapasitas +16 di babak ini.' },
+  papantulis: { b: 6, nama: 'Papan Tulis', hrg: 1600000, ikon: 'kertas', ket: 'Pelajaranmu di dapur menempel lebih kuat.' },
+  timbangan: { b: 6, nama: 'Timbangan Digital', hrg: 2200000, ikon: 'mixer', ket: 'Usulan jumlah semua murid jadi lebih dekat.' },
+  seragam: { b: 6, nama: 'Celemek Seragam', hrg: 1800000, ikon: 'topi', ket: 'Murid lebih cepat pandai melayani.' },
+  kompormurid: { b: 6, nama: 'Kompor Murid', hrg: 2800000, ikon: 'api', ket: 'Kapasitas +18 di babak ini.' },
+  kursiibu: { b: 7, nama: 'Kursi Empuk untuk Ibu', hrg: 45000, ikon: 'kursi', ket: 'Tenaga Ibu pulih lebih cepat.' },
+  loyangtua: { b: 7, nama: 'Loyang Tua', hrg: 70000, ikon: 'wajan', ket: 'Kapasitas +12. Penyoknya ada ceritanya.' },
+  kacamata: { b: 7, nama: 'Kacamata Baca', hrg: 90000, ikon: 'mata', ket: 'Saat Ibu menggoreng, kamu menangkap dua takaran, bukan satu.' },
 };
 export const AKHIR = {
   raja: { nama: 'Raja Donat Dunia', pendek: 'Raja donat', warna: '#ffc62e', ket: 'Namamu ada di lima kota, dan rasanya masih rasa yang sama.' },
   dijual: { nama: 'Dijual ke Raksasa', pendek: 'Dijual', warna: '#5b7fe0', ket: 'Koper itu ternyata berat. Yang ditinggalkan juga.' },
   pulang: { nama: 'Pulang ke Lapak Pertama', pendek: 'Pulang', warna: '#38a38a', ket: 'Dua puluh empat donat, satu nampan, tanpa cicilan.' },
   hampa: { nama: 'Kaya, tapi Donatnya Tidak Enak Lagi', pendek: 'Kaya dan hambar', warna: '#8a7f96', ket: 'Semua orang membelinya. Tidak ada yang mengingatnya.' },
+};
+// penutup musim kedua
+export const PENUTUP = {
+  laci: { nama: 'Di Laci Ibu', warna: '#ffb9c9', ket: 'Satu kertas, satu laci, dan kuncinya ada dua.' },
+  papan: { nama: 'Donat Nomor Satu', warna: '#ffc62e', ket: 'Baris pertama di papan menu, dengan nama Ibu di belakangnya.' },
+  kelas: { nama: 'Pelajaran Pertama', warna: '#7cc7b8', ket: 'Resep yang tidak pernah ditulis, sekarang dihafal empat puluh orang.' },
 };
 export const KEMARIN = .72; // daya tarik donat kemarin

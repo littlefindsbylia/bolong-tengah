@@ -32,7 +32,7 @@ export const raut = n => RAUT[n] || RAUT.smile;
 const buang = o => { if (!o) return; o.traverse(m => { if (m.isInstancedMesh) m.dispose(); if (m.geometry) m.geometry.dispose(); const a = m.material; if (a) { if (a.map) a.map.dispose(); if (a.alphaMap) a.alphaMap.dispose(); if (!a.userData.simpan) a.dispose(); } }); };
 function ganti(set, w, lihat, jenis) { const lama = kini; bersih(); kini = { set, jenis }; P.ramai = jenis === 'jual'; Pg.pasang(set, w, lihat); if (lama && lama.set !== set) buang(lama.set); return kini; }
 const dpr = {};
-const tkDapur = s => s.b >= 3 ? 3 : s.b === 2 ? 2 : s.alat.kompor ? 1 : 0;
+const tkDapur = s => s.b === 7 ? 1 : s.b === 5 ? 2 : s.b >= 3 ? 3 : s.b === 2 ? 2 : s.alat.kompor ? 1 : 0;
 
 // ---------- dapur ----------
 export function dapur(s, w = 'subuh', o = {}) {
@@ -66,9 +66,9 @@ export const siram = (d, p) => d && D.siram(d, p), jatuhkan = (d, p, h) => d && 
 let jl = null;
 export function jualan(s, j, w, ui) { // j: jualan dari inti, ui: { gelembung(pos, jenis, teks), info }
   if (!P.ada) return null; const o = { usaha: (s.usaha || 'DONAT').toUpperCase(), k: j.baris.map(b => b.k), payung: s.alat.payung, etalase: s.alat.etalase, spanduk: s.alat.spanduk, kompor: s.alat.kompor, kopi: s.alat.kopi, kursi: s.alat.kursi, foto: s.flag.foto, gambar: s.flag.arul >= 2 }; let set;
-  if (s.b === 1) { o.rival = s.h.rival === j.r.tempat || s.h.rival === 'semua'; set = W.lapak(j.r.tempat, o); } else if (s.b === 2) set = W.toko({ ...o, menu: j.baris.map(b => (s.buku.find(x => x.k === b.k) || {}).nama) }); else { set = W.trio(j.baris.map(b => ({ id: b.id, nama: ui.nama(b.id), warna: ui.warna(b.id), k: b.k })), s.b === 0 ? 'warung' : s.b === 3 ? 'cabang' : 'kota'); set.userData.susun(tegak()); }
+  if (s.b === 1) { o.rival = s.h.rival === j.r.tempat || s.h.rival === 'semua'; set = W.lapak(j.r.tempat, o); } else if (s.b === 2) set = W.toko({ ...o, menu: j.baris.map(b => (s.buku.find(x => x.k === b.k) || {}).nama) }); else { set = W.trio(j.baris.map(b => ({ id: b.id, nama: ui.nama(b.id), warna: ui.warna(b.id), k: b.k, ungu: !!(j.kol && j.kol.id === b.id) })), s.b === 0 || s.b === 7 ? 'warung' : s.b === 4 ? 'kota' : 'cabang'); set.userData.susun(tegak()); }
   const u = set.userData; ganti(set, w, u.lihat.semua, 'jual'); jl = { s, j, u, set, ui, slot: {}, trio: !!u.kios, kec: 1 }; const isi = () => j.baris.forEach((b, i) => jl.trio ? u.kios[i].userData.isi(min(16, b.sisa)) : u.isi(i, b.sisa)); isi(); jl.isi = isi;
-  if (jl.trio) { u.kios.forEach((k, i) => { const p = massa(s.b === 0 ? ['ibu2', 'sepuh', 'umum'][i] : 'kantor', 40 + i); if (!p.pakai) { p.pakai = true; const a = new Aktor(p.r, k); a.lepas = () => { p.pakai = false; p.r.scale.setScalar(p.r.skala); }; p.r.scale.setScalar(p.r.skala * .9); a.taruh(0, .1, -.95); } }); }
+  if (jl.trio) { u.kios.forEach((k, i) => { const tk = s.b === 6 && j.baris[i].m ? j.baris[i].m : (s.b === 5 || s.b === 7) && j.r && j.r.kunjung === i ? s.jk : null; if (tk) { const a = new Aktor(pemeran(tk), k), r = a.r; r.scale.setScalar(r.skala * .9); a.lepas = () => r.scale.setScalar(r.skala); a.taruh(0, .1, -.95).raut(raut('smile')); return; } const p = massa(s.b === 0 || s.b === 7 ? ['ibu2', 'sepuh', 'umum'][i] : 'kantor', 40 + i); if (!p.pakai) { p.pakai = true; const a = new Aktor(p.r, k); a.lepas = () => { p.pakai = false; p.r.scale.setScalar(p.r.skala); }; p.r.scale.setScalar(p.r.skala * .9); a.taruh(0, .1, -.95); } }); }
   else { jl.pemain = new Aktor(pemeran(s.jk), set).taruh(...u.pemain); if (s.b === 2) { new Aktor(pemeran('yuni'), set).taruh(...u.yuni).raut({ m: s.sm < 35 ? 'flat' : 'smile' }); new Aktor(pemeran('fajar'), set).taruh(...u.fajar).raut({ m: s.sm < 35 ? 'frown' : 'smile', L: .7, R: .7 }); } if (u.rival) new Aktor(pemeran('dimas'), u.rival).taruh(0, 0, -.95).raut(raut('grin')); }
   Pg.hujan(w === 'hujan' || s.h.cuaca === 'hujan'); return jl;
 }

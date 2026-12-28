@@ -4,6 +4,7 @@ Simulator jualan donat, dari dapur sampai mendunia. Game peramban tanpa pemasang
 
 - Alamat: https://donat.littlefindsbylia.my.id
 - Lima babak (titip warung, lapak, toko, tiga cabang, luar negeri), lima ujian, empat akhir cerita, lalu mode bebas dan tantangan harian.
+- Musim kedua, terbuka sesudah tamat: Babak 6 Rasa yang Ditiru (jaga pelanggan dari Kolosal), Babak 7 Sekolah Donat (didik empat murid), Babak 8 Dapur Ibu (susun ulang resep pertama Ibu), tiga penutup. Simpanannya terpisah (`S.lanjut`), jadi musim pertama tidak tersentuh.
 - Simpanan ada di peramban pemain. Kode cadangan ada di Pengaturan.
 
 ## Isi folder

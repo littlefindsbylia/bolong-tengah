@@ -18,3 +18,12 @@ Akhir: raja (dunia), dijual, pulang (lapak pertama), hampa (kaya tapi tidak enak
 
 Berkas: js/inti.js aturan murni (bisa disimulasikan), js/data.js angka, js/cerita.js cerita, js/tiga/* gambar 3D, js/main.js alur, js/ui.js alat tampilan.
 Tokoh baru semua, tanpa warga Kos Tanggal Tua. Merek raksasa rekaan: Kolosal Donuts.
+
+## Musim kedua (v1.1.0)
+| Babak | Hari | Masalah baru | Ujian |
+|---|---|---|---|
+| 6 Rasa yang Ditiru | 12 | Tebak tempat dan cara serangan Kolosal, jaga satu tempat, donat andalan yang terlalu sering dijual ditiru | Adu cicip, 3 dari 5 suara, Ibu ikut menilai |
+| 7 Sekolah Donat | 12 | Empat murid mengusulkan jumlah sendiri, koreksimu terbatas, ajari goreng, hitung, layani | Sehari tanpa kamu, 2 dari 3 kejadian beres |
+| 8 Dapur Ibu | 12 | Susun lima takaran dari ingatan pelanggan lama yang kadang salah, jaga tenaga Ibu | Ibu mencicipi, minimal 4 dari 5 cocok |
+
+Pembukanya mengikuti akhir cerita yang dipilih. Aturan di `js/musim.js`, layar di `js/musim-layar.js`, simulasi di `tools/sim-musim.mjs`. Uang habis di Babak 6 dan 8 berarti babak itu diulang, Babak 7 turun ke 6. Ujian yang gagal kembali tiga hari kemudian dan sedikit lebih ringan.

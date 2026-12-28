@@ -1,8 +1,9 @@
 // ============================================================
 //  BOLONG TENGAH — MODE BEBAS & TANTANGAN HARIAN
 // ============================================================
-import * as I from './inti.js'; import * as Ly from './tiga/layar.js'; import { A } from './audio.js'; import { S, simpan } from './simpan.js'; import { K, ke, simpanG, atas } from './keadaan.js'; import { BABAK, TEMPAT, ALAT, GORENG } from './data.js'; import { ADONAN, GLASIR, TABUR, musuh, kunci, namaBawaan, cariRahasia } from './bahan.js';
+import * as I from './inti.js'; import * as Ly from './tiga/layar.js'; import { A } from './audio.js'; import { S, simpan } from './simpan.js'; import { K, ke, simpanG, atas } from './keadaan.js'; import { BABAK as SEMUA, BABAK_SATU, TEMPAT, ALAT, GORENG } from './data.js'; import { ADONAN, GLASIR, TABUR, musuh, kunci, namaBawaan, cariRahasia } from './bahan.js';
 import { lanjutkan, pagi } from './hari.js'; import { bagikan } from './kartu.js'; import { catat } from './analytics.js'; import { $, aman, bunyi, rp, panel, klik, klikSemua, layar, layarEl, tutupLayar, kepala, buka, tutup, ikon, tirai, lapis, donat, tanpaPanel } from './alat.js';
+const BABAK = SEMUA.slice(0, BABAK_SATU); // mode bebas dan tantangan memakai tempat musim pertama
 // ---------- mode bebas ----------
 export const bebasBuka = () => !!S.bebasBuka || Object.keys(S.akhir).length > 0;
 const MODAL = [150000, 700000, 7000000, 90000000, 400000000];

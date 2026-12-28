@@ -1,10 +1,11 @@
 // ============================================================
 //  BOLONG TENGAH — CERITA
-//  b: babak (0-4), w: malam/siang/pagi, s: siapa, m: raut, urut: hari tetap di babak itu, jika(s): syarat.
+//  b: babak (0-7), w: malam/siang/pagi, s: siapa, m: raut, urut: hari tetap di babak itu, jika(s): syarat.
 //  Pilihan: { l: label, e: akibat, h: yang terjadi, r: 1 bila berisiko }. Akibat: u uang (ribuan x skala babak), n nama baik, r rasa,
 //  s semangat karyawan, j jati diri, c rasa semua cabang, f tanda, nanti kejadian yang menagih belakangan.
 //  {N} nama pemain, {U} nama usaha, {D} donat andalan.
 // ============================================================
+import { PENGAKUAN } from './musim.js';
 export const CERITA = [
 // ---------------- BABAK 1 ----------------
 { id: 'resepIbu', b: [0], urut: 1, s: 'ibu', m: 'smirk', t: 'Ibu mencicipi satu, mengangguk, lalu berkata ke arah jendela, cukup keras untuk didengar tetangga, "Itu resep Ibu."\nKamu belajar dari video.', p: [
@@ -277,6 +278,115 @@ export const CERITA = [
 { id: 'veraMakan', b: [4], jika: s => s.hb >= 6, s: 'vera', m: 'smile', t: 'Vera muncul lagi, sendirian, tanpa map. Ia memesan satu donat dan menghabiskannya. Seluruhnya.\n"Jangan bilang siapa-siapa," katanya.', p: [
   { l: 'Tanya kenapa ia pindah ke Kolosal', e: { r: 1, f: { vera: 3 } }, h: '"Aku dulu punya toko roti. Lalu datang seseorang membawa koper." Ia membersihkan jarinya. "Sampai ketemu lagi."' },
   { l: 'Tersenyum saja', e: { n: .5, f: { vera: 2 } }, h: 'Ia membalas senyum. Kalian sama-sama tahu itu bukan kunjungan terakhir.' }] },
+// ---------------- MUSIM KEDUA, BABAK 6 ----------------
+// k: kesetiaan pelanggan, t: tenaga Ibu, m: ilmu murid ('nama.g/h/l' atau 'semua.g/h/l')
+{ id: 'bramDatang', b: [5], urut: 1, s: 'bram', m: 'smirk', t: 'Seorang laki-laki berjas ungu membeli satu donatmu, menyinarinya dengan alat kecil, lalu menunggu bunyi bip.\n"Tekstur tersimpan," kata Bram dari Kolosal. "Jangan tersinggung. Kami hanya meniru yang bagus."', p: [
+  { l: 'Bungkuskan satu lagi untuk alatnya', e: { n: 2 }, h: 'Ia membayar penuh. Alatnya berbunyi sekali lagi, kali ini seperti tersedak.' },
+  { l: 'Tanya, alat itu bisa mengukur apa saja', e: { f: { bramTahu: 1 }, r: 1.5 }, h: '"Berat, warna, gula, kilap." Ia menggulir layarnya. "Tidak ada kolom untuk yang lain." Kamu mencatat kalimat itu.' },
+  { l: 'Suruh ia mencicipi dengan mulut', e: { k: 3, f: { bramCicip: 1 } }, h: 'Ia memandang donat itu lama, seperti orang yang lupa caranya. Pembeli lain tertawa, lalu ikut membeli.' }] },
+{ id: 'arulIntai', b: [5], urut: 2, s: 'arul', m: 'smile', t: 'Arul, sekarang kelas tujuh, melapor membawa buku tulis bergaris.\n"Kolosal suka mendatangi tempat yang kemarin paling ramai, Kak. Yang ditiru juga cuma yang paling sering laku." Ia menutup bukunya. "Upahku dua donat."', p: [
+  { l: 'Bayar dua donat', e: { n: 1 }, h: 'Ia menghitungnya dua kali. "Pas. Senang berbisnis dengan Kakak."' },
+  { l: 'Bayar tiga, minta laporan rutin', e: { u: -1, n: 1.5, k: 2, f: { arulRutin: 1 } }, h: 'Mulai besok ia lewat tiga tempat sebelum sekolah. Buku tulisnya diberi judul RAHASIA, dengan huruf besar sekali.' }] },
+{ id: 'gitoUngu', b: [5], urut: 3, s: 'gito', m: 'frown', t: 'Pak Gito berdiri di depanmu memegang boks ungu, seperti orang tertangkap basah.\n"Harganya separuh," katanya. "Saya cuma mau tahu rasanya kalah menawar."', p: [
+  { l: 'Tanya rasanya bagaimana', e: { k: 4, r: 1 }, h: '"Enak," katanya jujur. "Tapi habis itu saya tidak ingat apa-apa." Ia membeli satu punyamu untuk mengingat.' },
+  { l: 'Tukar boksnya dengan punyamu', e: { u: -2, n: 2, k: 2 }, h: 'Ia pulang dengan boksmu. Boks ungu itu kamu pakai mengganjal pintu, dan ukurannya pas sekali.' }] },
+{ id: 'lastriArisan', b: [5], s: 'lastri', m: 'O', t: 'Bu Lastri salah pesan. Empat puluh donat ungu sudah berjajar di meja arisan, dan ibu-ibu mengira itu buatanmu.\n"Ibu kira cabangmu," katanya. "Bungkusnya mirip. Ibu tidak pakai kacamata."', p: [
+  { l: 'Antar empat puluh punyamu sekarang', e: { u: -9, k: 7, n: 1 }, h: 'Kedua nampan disandingkan. Yang ungu habis setengah, yang satu lagi habis bersama remahnya.' },
+  { l: 'Biarkan, minta pendapat mereka', e: { r: 3, k: -2 }, h: 'Kamu mendapat sebelas masukan, dua resep keluarga, dan satu tawaran perjodohan.' },
+  { l: 'Tempel tulisan "bukan buatan kami"', e: { n: -1, k: 2 }, h: 'Tulisannya rapi. Suasana arisannya tidak.' }] },
+{ id: 'dimasDitawar', b: [5], s: 'dimas', m: 'flat', t: 'Dimas menelepon. Kolosal menawarinya jabatan: Kepala Peniruan.\n"Gajinya besar," katanya. "Katanya aku punya pengalaman." Ia diam sebentar. "Itu pujian bukan, sih?"', p: [
+  { l: 'Ajak dia membantumu', e: { u: -7, k: 5, f: { dimasPihak: 1 }, nanti: { id: 'dimasBocor', h: 4 } }, h: 'Ia datang sejam kemudian, masih berjaket kuning. "Aku menolak mereka duluan," katanya, "supaya kamu tidak bisa membatalkan."' },
+  { l: 'Terserah kamu, ambil saja kalau perlu', e: { n: 1.5, nanti: { id: 'dimasBocor', h: 5 } }, h: '"Kamu tidak marah?" Kamu bilang tidak. Itu ternyata lebih berat baginya daripada dimarahi.' }] },
+{ id: 'ulasanKembar', b: [5], s: 'nadia', m: 'smirk', t: 'Dua belas ulasan buruk muncul dalam satu malam. Semuanya salah mengeja kata yang sama: "kecewah".\nNadia mengirimkannya kepadamu dengan satu kalimat. "Dua belas orang, satu jempol."', p: [
+  { l: 'Balas semuanya dengan ramah', e: { n: 3 }, h: '"Maaf Kakak kecewah. Kami tunggu, donatnya kami ganti." Balasan itu lebih terkenal daripada ulasannya.' },
+  { l: 'Laporkan akunnya', e: { n: 1, k: 1 }, h: 'Sembilan akun dihapus. Tiga sisanya ternyata orang sungguhan yang memang kecewah.' },
+  { l: 'Bikin donat bernama Kecewah', e: { u: -4, n: 2, viral: 3 }, r: 1, h: 'Gula halusnya sengaja ditabur miring. Orang mengantre untuk kecewah.' }] },
+{ id: 'bramMesin', b: [5], s: 'bram', m: 'wob', t: 'Mesin Kolosal di seberang macet jam tujuh pagi. Dua ratus orang mengantre, dan Bram menyeberang tanpa jasnya.\n"Kami butuh orang yang bisa menggoreng," katanya. "Pakai tangan."', p: [
+  { l: 'Kirim satu orang, minta bayaran wajar', e: { u: 12, n: 1.5 }, h: 'Antrean ungu itu melihat donat dibalik satu per satu. Besoknya sebagian dari mereka mengantre di tempatmu.' },
+  { l: 'Undang antreannya ke tempatmu', e: { k: 6, n: 1, u: 4 }, h: 'Dua ratus orang menyeberang seperti pawai. Bram memegangi pintunya sendiri supaya tidak tertutup angin.' },
+  { l: 'Ucapkan turut prihatin', e: { k: 1 }, h: 'Kamu mengucapkannya dengan tulus. Hampir.' }] },
+{ id: 'kasirUngu', b: [5], s: 'fajar', m: 'smile', t: 'Fajar mampir membawa berita: tiga pegawai Kolosal makan siang di lapakmu setiap hari. Mereka membuka seragam ungunya dulu.', p: [
+  { l: 'Beri harga pegawai', e: { u: -2, k: 4, n: 1, f: { pegawaiUngu: 1 } }, h: '"Kami juga punya harga pegawai di sana," bisik salah satunya. "Tidak ada yang memakai."' },
+  { l: 'Tanya rahasia dapurnya', e: { n: -1.5, f: { bramTahu: 1 } }, r: 1, h: 'Mereka saling pandang. "Rahasianya, tidak ada yang boleh mencicipi." Suasananya jadi sedih.' }] },
+{ id: 'spandukIbu', b: [5], s: 'ibu', m: 'smirk', t: 'Ibu memasang spanduk buatannya sendiri di depan gang. Tulisannya, YANG ASLI SUDAH BANGUN DARI JAM TIGA.\nHurufnya miring semua. Kata terakhirnya turun ke baris bawah karena tidak muat.', p: [
+  { l: 'Cetak ulang untuk tiga tempat', e: { u: -5, k: 5, n: 1 }, h: 'Percetakan menawarkan merapikan hurufnya. Kamu minta dicetak persis miringnya.' },
+  { l: 'Biarkan satu itu saja', e: { n: 2 }, h: 'Orang berfoto di bawahnya. Ibu berdiri agak jauh, menghitung sampai enam belas.' }] },
+{ id: 'veraTelepon', b: [5], urut: 8, s: 'vera', m: 'smile', t: 'Vera menelepon dari nomor yang tidak kamu kenal. "Aku sudah keluar dari Kolosal," katanya. "Acara adu cicip itu ide mereka. Mereka pikir juri itu alat ukur."\nIa berhenti sebentar. "Juri itu orang. Tiap orang lapar akan sesuatu yang berbeda."', p: [
+  { l: 'Tanya kenapa ia membantu', e: { r: 2, f: { veraBaik: 1 } }, h: '"Karena waktu tokoku dibeli, tidak ada yang meneleponku," katanya. Lalu, dengan suara lain, "Jangan sajikan tiga donat yang sama rasanya."' },
+  { l: 'Ajak dia mampir', e: { n: 1, k: 2, f: { veraBaik: 1 } }, h: '"Nanti," katanya. Ia tidak pernah memakai kata itu selama bekerja membawa koper.' }] },
+{ id: 'resepAnyar', b: [5], s: 'yuni', m: 'flat', t: s => (['raja', 'hampa'].includes(s.asal) ? 'Yuni mampir setelah mengurus kantor.' : 'Yuni mampir sepulang kerja, dan langsung mencuci tangan.') + ' "Mereka menyimpan semua donat kita di gudang data," katanya. "Yang belum mereka punya cuma yang belum kita buat."', p: [
+  { l: 'Libur setengah hari untuk meracik', e: { u: -10, r: 5 }, h: 'Kalian mencoba sembilan gabungan. Delapan dimakan sambil meringis. Yang satu membuat semua orang diam.' },
+  { l: 'Lanjut jualan, racik malam-malam', e: { r: 2, n: -.5 }, h: 'Lampu dapurmu menyala sampai jam satu. Tetangga mengira kamu sedang jatuh cinta.' }] },
+{ id: 'dimasBocor', b: [5], tagih: 1, s: 'dimas', m: 'grin', t: s => s.flag.dimasPihak ? 'Dimas pulang dari "melihat-lihat" gerai ungu dengan tangan di saku.\n"Mereka baru sadar cakwe itu ada," katanya. "Kubilang susah sekali ditiru. Sekarang tiga orang sedang mengukur cakwe."' : 'Dimas ternyata menolak tawaran itu. "Di kontraknya tertulis aku dilarang punya ide sendiri," katanya. "Aku memang jarang punya, tapi tidak mau dilarang."', p: [
+  { l: 'Traktir dia makan malam', e: { u: -2, k: 5, r: 1 }, h: 'Kalian makan di warung yang dulu kalian perebutkan pelanggannya. Yang membayar akhirnya undian.' }] },
+// ---------------- BABAK 7 ----------------
+{ id: 'hariDaftar', b: [6], urut: 1, s: 'yuni', m: 'smile', t: 'Hari pertama Sekolah Donat. Yang mendaftar seratus dua orang, yang datang jam tiga pagi empat.\n"Berarti seleksinya sudah selesai," kata Yuni.\nWati membawa kalkulator. Bagas membawa sarapan untuk semua. Pak Harun sudah duduk sejak jam dua.', p: [
+  { l: 'Mulai dari menguleni bersama', e: { m: { 'semua.g': 3 } }, h: 'Empat adonan, empat bentuk. Yang satu menempel di langit-langit, dan tidak ada yang mengaku.' },
+  { l: 'Suruh mereka makan dulu sampai kenyang', e: { u: -1, m: { 'semua.l': 3 } }, h: '"Kalian harus tahu rasanya jadi pembeli," katamu. Bagas bertanya apakah pelajaran ini bisa diulang.' }] },
+{ id: 'veraDiBelakang', b: [6], urut: 2, s: 'vera', m: 'flat', t: 'Murid keempat duduk paling belakang, memakai topi, dan menulis namanya hanya "V."\nKamu mengenali cara duduknya. Dulu ada koper di sebelah kursi itu.\n"Toko rotiku dulu bukan bangkrut," kata Vera. "Aku yang berhenti percaya."', p: [
+  { l: 'Di sini semua mulai dari mencuci loyang', e: { m: { 'vera.l': 7 }, f: { veraMaaf: 1 } }, h: 'Ia mencuci empat belas loyang tanpa melepas jam tangannya. Loyang kelima belas, jamnya dilepas.' },
+  { l: 'Tanya apa Kolosal yang mengirimnya', e: { m: { 'vera.h': 4 }, f: { veraMaaf: 0 } }, h: '"Kalau iya, aku tidak akan duduk di belakang." Jawaban yang bagus. Kamu tetap memindahkannya ke depan.' }] },
+{ id: 'watiHitung', b: [6], s: 'wati', m: 'wob', t: 'Wati menghitung uang laci untuk kelima kalinya. Hasilnya sama.\n"Dulu di bank, salah seribu saja saya tidak pulang," katanya. "Donat sisa itu rasanya seperti salah seribu, tapi bisa menatap balik."', p: [
+  { l: 'Ajak dia sengaja menyisakan tiga', e: { u: -1, m: { 'wati.h': 9 } }, h: 'Tiga donat itu kalian makan sambil duduk di lantai. Langit tidak runtuh. Wati memeriksanya sebentar, untuk memastikan.' },
+  { l: 'Puji ketelitiannya', e: { m: { 'wati.l': 6, 'wati.g': 3 } }, h: 'Besoknya ia menyapa pembeli lebih dulu. Suaranya kecil, tapi angkanya tepat.' }] },
+{ id: 'bagasGosong', b: [6], s: 'bagas', m: 'O', t: 'Dapur berasap. Dari dalam asap itu keluar Bagas, tersenyum, membawa loyang berisi arang berbentuk donat.\n"Aku sambil mengantar pesanan sebelah, Kak. Kukira sempat."', p: [
+  { l: 'Hukumannya, berdiri di depan wajan sejam', e: { m: { 'bagas.g': 9 } }, h: 'Tidak menggoreng apa-apa, hanya melihat minyak. Menit ke empat puluh ia berkata, "Oh. Minyaknya berubah suara."' },
+  { l: 'Jadikan bahan pelajaran untuk semua', e: { m: { 'semua.g': 3, 'bagas.l': 2 } }, h: 'Empat orang mengelilingi arang itu seperti menjenguk. Pak Harun melepas topinya.' },
+  { l: 'Antar pesanan itu lebih menguntungkan', e: { u: 5, m: { 'bagas.g': -4 } }, r: 1, h: 'Bagas mengantar dengan hebat. Dapurnya masih berbau pelajaran yang tidak jadi.' }] },
+{ id: 'harunJadwal', b: [6], s: 'harun', m: 'flat', t: 'Pak Harun menempel jadwal di dinding. Goreng 04.10. Angkat 04.13. Tabur 04.16.\n"Tiga puluh satu tahun saya tidak pernah terlambat," katanya. "Tapi tidak ada penumpang yang pernah bilang keretanya enak."', p: [
+  { l: 'Ajak dia menunggui pembeli sampai menggigit', e: { m: { 'harun.l': 8 } }, h: 'Seorang ibu menggigit, lalu memejamkan mata. Pak Harun melihat jamnya, lalu menurunkan tangannya tanpa mencatat.' },
+  { l: 'Pakai jadwalnya untuk semua orang', e: { m: { 'semua.h': 2, 'harun.h': 4 } }, h: 'Bagas membacanya keras-keras seperti pengumuman stasiun. Pak Harun pura-pura tidak senang.' }] },
+{ id: 'rebutKompor', b: [6], s: 'yuni', m: 'frown', t: 'Wati dan Bagas berebut kompor. Yang satu bilang giliran, yang satu bilang buru-buru.\nVera menawarkan membuat perjanjian tertulis. Pak Harun sudah meniup peluit.', p: [
+  { l: 'Biarkan mereka mengaturnya sendiri', e: { m: { 'semua.l': 4 } }, r: 1, h: 'Butuh empat puluh menit dan satu loyang korban. Hasilnya, giliran memakai jam pasir. Tidak ada yang ingat siapa yang menang.' },
+  { l: 'Atur gilirannya olehmu', e: { m: { 'semua.g': 2 } }, h: 'Beres dalam semenit. Besoknya mereka datang lagi menanyakan giliran menyapu.' }] },
+{ id: 'ibuMenguji', b: [6], urut: 7, s: 'ibu', m: 'smile', t: 'Ibu datang mengajar satu jam. Tangannya menakar tanpa melihat.\n"Gulanya berapa, Bu?" tanya Wati, pulpennya siap.\n"Segini."\n"Segini itu berapa?"\nIbu memandang telapak tangannya, seolah baru pertama kali ditanya. Tangan itu sedikit gemetar.', p: [
+  { l: 'Timbang diam-diam segenggam gula Ibu', e: { m: { 'semua.h': 3 }, f: { tanganIbu: 1 } }, h: 'Tiga genggam, tiga angka yang berbeda. Rasanya sama semua. Wati menutup bukunya pelan-pelan.' },
+  { l: 'Antar Ibu duduk, bawakan teh', e: { m: { 'semua.l': 3 }, n: 1, f: { tanganIbu: 1 } }, h: '"Ibu tidak capek," kata Ibu. Tehnya habis sebelum kalimatnya selesai.' }] },
+{ id: 'veraHarga', b: [6], s: 'vera', m: 'smirk', t: 'Vera menaikkan harga di lapaknya tanpa bilang, dan untungnya memang naik. Seorang pelajar pergi setelah menghitung koinnya dua kali.\n"Secara angka," kata Vera, lalu tidak meneruskan kalimatnya.', p: [
+  { l: 'Tanya siapa nama pelajar itu', e: { m: { 'vera.l': 9 } }, h: 'Ia tidak tahu. Besoknya ia tahu. Namanya Sinta, sukanya kacang, dan uang sakunya tujuh ribu.' },
+  { l: 'Biarkan, untungnya bagus', e: { u: 9, n: -2, m: { 'vera.l': -4 } }, r: 1, h: 'Angkanya cantik. Kursi di depan lapaknya lebih sering kosong.' }] },
+{ id: 'cucuHarun', b: [6], s: 'harun', m: 'smile', t: 'Pak Harun membawa cucunya, umur lima tahun, yang bertanya kenapa Kakek sekolah lagi.\nPak Harun membuka mulut, lalu menutupnya, lalu melihat ke arahmu.', p: [
+  { l: 'Karena Kakek pintar', e: { m: { 'harun.l': 5 }, n: 1, f: { harunCucu: 1 } }, h: '"Kalau pintar kenapa sekolah?" Kalian bertiga memikirkannya sambil makan donat.' },
+  { l: 'Karena keretanya sudah sampai', e: { m: { 'harun.l': 4, 'harun.h': 4 }, f: { harunCucu: 1 } }, h: 'Pak Harun tertawa sampai kacamatanya melorot. Belum ada yang pernah mendengarnya tertawa.' }] },
+{ id: 'muridKabur', b: [6], s: 'bagas', m: 'flat', t: 'Bagas tidak datang dua hari. Hari ketiga ia muncul membawa surat pengunduran diri yang ditulis di belakang resi paket.\n"Aku yang paling jelek di kelas, Kak."', p: [
+  { l: 'Ceritakan seratus donat pertamamu', e: { m: { 'bagas.g': 6, 'bagas.h': 5 } }, h: 'Kamu bercerita tentang wajan yang muat enam dan subuh yang tidak mau menunggu. Resi itu ia lipat jadi perahu.' },
+  { l: 'Tunjukkan siapa yang paling dicari pembeli', e: { m: { 'bagas.l': 6, 'bagas.g': 3 } }, h: 'Tujuh orang hari itu bertanya, "Mas yang ribut itu ke mana?" Bagas mendengarnya dari balik pintu.' }] },
+{ id: 'malamUjian', b: [6], urut: 9, s: 'yuni', m: 'smirk', t: 'Besok ujiannya. Yuni sudah menyiapkan kursi lipat di seberang jalan, satu termos, dan satu koran.\n"Kakak duduk di situ dari subuh sampai sore," katanya. "Tidak boleh menyeberang. Saya sudah bicara dengan tukang parkir."', p: [
+  { l: 'Minta mereka tidur lebih awal', e: { m: { 'semua.l': 2, 'semua.g': 1 } }, h: 'Tidak ada yang tidur. Tapi mereka tidak tidur di rumah masing-masing, dan itu sudah kemajuan.' },
+  { l: 'Latihan sekali lagi sampai malam', e: { m: { 'semua.g': 2, 'semua.h': 1 } }, h: 'Jam sebelas Wati menguap untuk pertama kalinya di depan orang lain. Semua orang bertepuk tangan.' }] },
+// ---------------- BABAK 8 ----------------
+{ id: 'ibuBerhenti', b: [7], urut: 1, s: 'ibu', m: 'smile', t: 'Ibu melipat celemeknya menjadi empat dan meletakkannya di meja.\n"Bulan ini terakhir, ya. Pinggang Ibu sudah pernah ke mana-mana duluan."\nKamu bertanya resep donat pertamanya, yang dulu, sebelum semua ini. Ibu tersenyum. "Tidak pernah ditulis. Siapa sangka ada yang tanya."', p: [
+  { l: 'Kita susun lagi, Bu. Pelan-pelan', e: { t: 5, r: 2 }, h: 'Ibu mengangguk, lalu mengambil celemeknya lagi. "Ya sudah. Sampai ketemu saja."\nLima takaran, dan semuanya hanya tinggal di ingatan orang.' },
+  { l: 'Tanya siapa saja yang dulu memakannya', e: { n: 2, r: 1 }, h: '"Lastri. Gito. Sama Hendra, dulu ia kos di sini, kurus sekali." Ibu menghitung dengan jari. "Ingatan mereka jangan dipercaya semua."' }] },
+{ id: 'uangDitolak', b: [7], urut: 2, s: 'ibu', m: 'flat', t: 'Kamu menawarkan merenovasi dapur. Kompor baru, lantai baru, orang yang membantu.\nIbu melihat amplopmu seperti melihat tamu yang salah rumah. "Dapur ini dari dulu hidup dari nampannya sendiri."', p: [
+  { l: 'Simpan amplopnya, pakai uang nampan', e: { t: 3, n: 1 }, h: 'Kaleng biskuit itu dibuka. Isinya uang receh, satu kancing, dan peniti. "Nah," kata Ibu. "Ini baru modal."' },
+  { l: 'Ganti lampunya saja, diam-diam', e: { t: 6, u: -12 }, h: 'Ibu tidak berkata apa-apa. Tapi malam itu ia membaca koran sampai habis, termasuk iklannya.' }] },
+{ id: 'mengakuLupa', b: [7], urut: 5, s: 'ibu', m: 'smirk', t: s => 'Kamu membacakan catatanmu. Ada yang tidak cocok satu sama lain. Ibu mendengarkan sambil mengupas kentang.\n' + PENGAKUAN[s.tkr ? s.tkr.lupa : 'gito'], p: [
+  { l: 'Tandai di buku catatan', e: { r: 1, f: { tahuLupa: 1 } }, h: 'Kamu menulis tanda bintang kecil di sebelah namanya. Ingatan yang salah itu tidak kamu coret. Sayang.' }] },
+{ id: 'fotoLama', b: [7], s: 'lastri', m: 'smile', t: 'Bu Lastri membawa foto. Ibu, dua puluh sekian tahun lebih muda, memegang nampan, dan di belakang kakinya ada anak kecil yang mengintip.\n"Itu kamu," katanya. "Tidak mau lepas dari rok ibumu. Ke mana-mana diseret."', p: [
+  { l: 'Tanya itu hari apa', e: { n: 1, t: 2, f: { fotoIbu: 1 } }, h: '"Hari pertama Ibumu jualan." Bu Lastri membalik fotonya. Di belakangnya tertulis satu tanggal, awal tahun ajaran.' },
+  { l: 'Tempel di dinding dapur', e: { t: 6 }, h: 'Ibu membetulkan letaknya setiap kali lewat. Fotonya sudah lurus sejak tadi.' }] },
+{ id: 'radioSubuh', b: [7], s: 'ibu', m: 'grin', t: 'Jam tiga pagi radio dapur menyala sendiri. Lagu lama. Ibu tahu semua liriknya, kecuali bagian reff.\nTangannya menguleni mengikuti ketukan, dan adonannya, untuk pertama kali minggu ini, tidak lengket.', p: [
+  { l: 'Ikut bernyanyi', e: { t: 5, r: 2 }, h: 'Kamu juga tidak tahu reff-nya. Kalian bersenandung di bagian yang sama.' },
+  { l: 'Perhatikan tangannya', e: { r: 2, f: { ketukan: 1 } }, h: 'Empat ketukan, lipat, putar. Kamu menghitungnya sampai lagunya habis, lalu mengulanginya tanpa lagu.' }] },
+{ id: 'ibuPusing', b: [7], s: 'lastri', m: 'frown', jika: s => s.tkr && s.tkr.tenaga < 60, t: 'Bu Lastri menarikmu ke samping. "Ibumu tadi pegangan meja. Lama. Waktu Ibu tanya, katanya sedang mengukur meja."', p: [
+  { l: 'Tutup sehari, temani Ibu', e: { t: 26, u: -14, n: 1 }, h: 'Kalian menonton sinetron tanpa suara. Ibu masih hafal cara menebak dialognya, dan masih sering benar.' },
+  { l: 'Pindahkan kursi ke dekat kompor', e: { t: 9 }, h: 'Ibu duduk di situ sambil memberi perintah. Suaranya sampai ke pos ronda.' }] },
+{ id: 'muridMampir', b: [7], s: 'vera', m: 'smile', t: 'Vera, Wati, Bagas, dan Pak Harun datang bersamaan jam tiga pagi, membawa celemek masing-masing.\n"Kami dengar ada yang butuh tangan," kata Vera. Ia melepas jam tangannya tanpa disuruh.', p: [
+  { l: 'Biarkan Ibu yang memimpin mereka', e: { t: -4, n: 3, f: { ibuPimpin: 1 } }, h: 'Ibu menunjuk, mereka bergerak. Bagas dipanggil "Nak", Pak Harun juga.' },
+  { l: 'Suruh Ibu duduk, mereka yang kerja', e: { t: 14, n: 1 }, h: 'Ibu bertahan duduk enam menit. Itu rekor.' }] },
+{ id: 'bramMakan', b: [7], s: 'bram', m: 'flat', t: 'Bram muncul di Warung Bu Nur tanpa jas dan tanpa alatnya. Ia membeli satu donat dan memakannya sambil berdiri.\n"Yang seperti ini," katanya pelan, "tidak ada di gudang kami."', p: [
+  { l: 'Beri tahu jam sekolah donat', e: { n: 2, f: { bramMurid: 1 } }, h: '"Jam tiga," katanya mengulang. "Pagi." Ia menulisnya di telapak tangan seperti anak sekolah.' },
+  { l: 'Ambilkan kursi', e: { n: 1.5, t: 1 }, h: 'Ia duduk, dan tidak menyinari apa pun. Bu Nur menagihnya dua kali karena tidak kenal.' }] },
+{ id: 'liburIbu', b: [7], s: 'ibu', m: 'flat', t: 'Kamu menghitung. Sejak kamu lahir, Ibu belum pernah libur di hari Minggu.\n"Libur itu ngapain?" tanya Ibu, sungguh-sungguh.', p: [
+  { l: 'Antar Ibu ke pantai', e: { t: 18, u: -20, f: { ibuLibur: 1 } }, h: 'Ibu duduk menghadap laut dan menebak berapa donat yang laku kalau dijual di situ. Tebakannya masuk akal.' },
+  { l: 'Duduk di teras, tidak melakukan apa-apa', e: { t: 14, f: { ibuLibur: 1 } }, h: 'Dua puluh menit. Lalu kalian menyapu teras itu berdua.' }] },
+{ id: 'gitoSalinan', b: [7], s: 'gito', m: 'smirk', t: 'Pak Gito ingin satu salinan resepnya, kalau sudah jadi. Ia bersedia membayar.\n"Seribu," katanya, dan menunggu.', p: [
+  { l: 'Setuju, seribu', e: { U: 1000, n: 1.5, f: { gitoResep: 1 } }, h: 'Ia terdiam. Seumur hidup belum pernah ada yang langsung setuju. Ia terlihat hampir kecewa.' },
+  { l: 'Sepuluh ribu, tidak kurang', e: { U: 5000, n: 2, f: { gitoResep: 1 } }, h: 'Kalian menawar selama setengah jam dan bertemu di lima ribu. Pak Gito pulang sambil bersiul.' }] },
+{ id: 'malamTerakhir', b: [7], urut: 11, s: 'ibu', m: 'smile', t: 'Ibu mencuci wajan yang sudah bersih.\n"Besok Ibu cicip, ya," katanya. "Jangan dibagus-baguskan. Yang dulu itu juga tidak bagus. Cuma pas."', p: [
+  { l: 'Cek lagi buku catatan', e: { r: 1 }, h: 'Kamu membaca ulang semua ingatan itu. Tiga orang, lima takaran, satu dapur yang sama.' },
+  { l: 'Uleni sekali lagi, bersama Ibu', e: { t: -3, r: 3 }, h: 'Tepung di dahinya, tepung di dahimu. Tidak ada yang bilang apa-apa, dan tidak ada yang perlu.' }] },
 ];
 export const cari = Object.fromEntries(CERITA.map(c => [c.id, c]));
 export const isiTeks = (t, s) => String(typeof t === 'function' ? t(s) : t).replace(/\{N\}/g, s.nama || 'Kamu').replace(/\{U\}/g, s.usaha || 'Donatmu').replace(/\{D\}/g, s.buku[0] ? s.buku[0].nama : 'donatmu');
